@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXXIA TECH — Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#020b18;--blue-dark:#071a2f;--blue-mid:#0a2a4a;
+  --blue-core:#0e4d8a;--blue-bright:#1a7fd4;--blue-electric:#2ba3f5;
+  --blue-glow:#5cc8ff;--blue-ice:#a8deff;--accent-cyan:#00d4ff;
+  --accent-gold:#f0a500;--accent-green:#00d46a;--accent-red:#ff4d6d;
+  --white:#fff;--text-muted:#7fa8c9;
+  --glass:rgba(10,42,74,0.6);--glass-border:rgba(43,163,245,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;display:flex;}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(43,163,245,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(43,163,245,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* ── LOGIN ── */
+#loginScreen{position:fixed;inset:0;background:var(--blue-deep);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:44px;width:100%;max-width:440px;backdrop-filter:blur(20px);position:relative;z-index:1;}
+.login-logo{text-align:center;margin-bottom:28px;}
+.login-logo-icon{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;overflow:hidden;}
+.login-logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.login-logo h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.login-logo p{color:var(--text-muted);font-size:13px;margin-top:4px;}
+.login-tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px;}
+.login-tab{flex:1;padding:9px;border:none;border-radius:7px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;transition:all 0.2s;background:transparent;color:var(--text-muted);}
+.login-tab.active{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;}
+.lf-group{margin-bottom:16px;}
+.lf-group label{display:block;font-size:11px;font-weight:700;color:var(--blue-ice);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.7px;}
+.lf-group input{width:100%;padding:12px 15px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.lf-group input:focus{border-color:var(--blue-electric);}
+.lf-hint{font-size:11px;color:var(--text-muted);margin-top:4px;}
+.btn-login{width:100%;padding:13px;border-radius:10px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;border:none;cursor:pointer;transition:all 0.2s;}
+.btn-login:hover{opacity:0.9;transform:translateY(-1px);}
+.login-error{color:var(--accent-red);font-size:13px;text-align:center;margin-bottom:12px;display:none;padding:10px;background:rgba(255,77,109,0.08);border-radius:8px;border:1px solid rgba(255,77,109,0.2);}
+.login-links{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-muted);}
+.login-links a{color:var(--accent-cyan);text-decoration:none;}
+.login-links a:hover{text-decoration:underline;}
+.pending-notice{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.25);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--accent-gold);text-align:center;margin-bottom:16px;display:none;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:250px;min-height:100vh;background:rgba(7,26,47,0.98);border-right:1px solid var(--glass-border);display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:10;transition:transform 0.3s;overflow-y:auto;}
+.sidebar-header{padding:20px;border-bottom:1px solid var(--glass-border);}
+.sidebar-logo-row{display:flex;align-items:center;gap:10px;}
+.sidebar-logo-icon{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;flex-shrink:0;overflow:hidden;}
+.sidebar-logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.sidebar-brand{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;}
+.sidebar-brand span{color:var(--accent-cyan);}
+.sidebar-brand small{display:block;font-size:9px;color:var(--text-muted);font-weight:400;letter-spacing:1.5px;margin-top:2px;}
+.student-profile-card{padding:14px 18px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:10px;}
+.student-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue-core),var(--blue-bright));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;flex-shrink:0;border:2px solid var(--blue-electric);}
+.student-name{font-size:13px;font-weight:700;}
+.student-course{font-size:11px;color:var(--text-muted);}
+.sidebar-nav{flex:1;padding:8px 0;}
+.nav-group-title{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding:10px 20px 5px;}
+.sidebar-link{display:flex;align-items:center;gap:11px;padding:10px 20px;text-decoration:none;color:var(--text-muted);font-size:13px;font-weight:500;transition:all 0.2s;cursor:pointer;border-left:3px solid transparent;border:none;background:none;width:100%;text-align:left;}
+.sidebar-link:hover,.sidebar-link.active{color:var(--white);background:rgba(43,163,245,0.1);border-left-color:var(--accent-cyan);}
+.sidebar-icon{font-size:16px;flex-shrink:0;}
+.sidebar-footer{padding:16px 18px;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:6px;}
+.sidebar-footer-link{display:flex;align-items:center;gap:8px;color:var(--text-muted);text-decoration:none;font-size:12px;padding:7px 10px;border-radius:7px;transition:all 0.2s;cursor:pointer;background:none;border:none;width:100%;text-align:left;}
+.sidebar-footer-link:hover{color:var(--white);background:rgba(255,255,255,0.05);}
+
+/* ── MAIN ── */
+.main{margin-left:250px;flex:1;min-height:100vh;position:relative;z-index:1;}
+.topbar{position:sticky;top:0;z-index:5;padding:13px 24px;background:rgba(7,26,47,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;}
+.topbar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.t-btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.btn-site{background:rgba(43,163,245,0.12);border:1px solid rgba(43,163,245,0.25);color:var(--blue-electric);}
+.btn-site:hover{background:rgba(43,163,245,0.22);}
+.btn-enroll{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;}
+.btn-enroll:hover{opacity:0.9;}
+.hamburger-btn{display:none;background:none;border:none;color:var(--white);font-size:22px;cursor:pointer;}
+
+/* ── PAGES ── */
+.page{display:none;padding:24px;}
+.page.active{display:block;}
+.page-header{margin-bottom:24px;}
+.page-header h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.page-header p{color:var(--text-muted);font-size:13px;}
+
+/* ── STAT CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:20px;text-align:center;}
+.stat-card-icon{font-size:28px;margin-bottom:10px;}
+.stat-card-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+.stat-card-num span{color:var(--accent-cyan);}
+.stat-card-label{font-size:12px;color:var(--text-muted);margin-top:4px;}
+
+/* ── PANELS ── */
+.panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:22px;margin-bottom:18px;}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.panel-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+
+/* ── COURSE CARDS ── */
+.course-card{background:linear-gradient(145deg,rgba(10,42,74,0.8),rgba(7,26,47,0.9));border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.course-card:hover{transform:translateY(-3px);border-color:rgba(43,163,245,0.4);box-shadow:0 12px 32px rgba(0,0,0,0.3);}
+.course-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,rgba(14,77,138,0.4),rgba(0,212,255,0.08));}
+.course-body{padding:16px;}
+.course-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+.course-meta-row{display:flex;gap:10px;margin-bottom:12px;}
+.course-meta-tag{font-size:11px;color:var(--text-muted);}
+.progress-bar{height:5px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden;margin-bottom:6px;}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue-bright),var(--accent-cyan));transition:width 1s;}
+.progress-label{font-size:11px;color:var(--text-muted);}
+
+/* ── CATALOG ── */
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.catalog-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:22px;transition:all 0.3s;}
+.catalog-card:hover{border-color:rgba(43,163,245,0.4);transform:translateY(-2px);}
+.catalog-icon{font-size:36px;margin-bottom:12px;}
+.catalog-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px;}
+.catalog-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;}
+.catalog-enroll-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:all 0.2s;}
+.catalog-enroll-btn:hover{opacity:0.9;transform:translateY(-1px);}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.badge-green{background:rgba(0,212,106,0.15);color:var(--accent-green);border:1px solid rgba(0,212,106,0.3);}
+.badge-gold{background:rgba(240,165,0,0.15);color:var(--accent-gold);}
+.badge-cyan{background:rgba(0,212,255,0.1);color:var(--accent-cyan);border:1px solid rgba(0,212,255,0.2);}
+.badge-pending{background:rgba(240,165,0,0.15);color:var(--accent-gold);border:1px solid rgba(240,165,0,0.3);}
+
+/* ── RESOURCE TABS ── */
+.resource-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.resource-tab{padding:8px 18px;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.resource-tab.active{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;border-color:transparent;}
+.resource-panel{display:none;}
+.resource-panel.active{display:block;}
+
+/* ── PROFILE ── */
+.profile-avatar-big{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue-core),var(--blue-bright));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:30px;border:3px solid var(--blue-electric);margin-bottom:16px;}
+.profile-info-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.profile-info-row:last-child{border-bottom:none;}
+.profile-info-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);min-width:100px;}
+.profile-info-val{font-size:14px;font-weight:600;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:linear-gradient(135deg,var(--blue-core),var(--blue-bright));color:#fff;padding:12px 22px;border-radius:100px;font-size:13px;font-weight:500;z-index:9999;transition:transform 0.3s;box-shadow:0 8px 28px rgba(0,0,0,0.35);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .hamburger-btn{display:flex;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .panel-grid{grid-template-columns:1fr;}
+}
+@media(max-width:500px){
+  .stats-row{grid-template-columns:1fr;}
+  .catalog-grid{grid-template-columns:1fr;}
+  .page{padding:14px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon" id="loginLogoIcon">🎓</div>
+      <h2>Student Portal</h2>
+      <p>NEXXIA TECH Learning Platform</p>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchLoginTab('login',this)">Login</button>
+      <button class="login-tab" onclick="switchLoginTab('register',this)">Check Status</button>
+    </div>
+    <!-- Login form -->
+    <div id="loginForm">
+      <p class="login-error" id="loginError">❌ Invalid phone or password. Check your credentials.</p>
+      <div class="lf-group"><label>Phone Number (used at enrollment)</label><input type="tel" id="loginPhone" placeholder="+237 6XX XXX XXX" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="lf-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Password from admin" onkeydown="if(event.key==='Enter')doLogin()">
+        <div class="lf-hint">💡 Your password was shown immediately after you submitted your enrollment form.</div>
+      </div>
+      <button class="btn-login" onclick="doLogin()">🎓 Login to Portal</button>
+    </div>
+    <!-- Status Check -->
+    <div id="registerForm" style="display:none;">
+      <div class="pending-notice" id="statusMsg" style="display:block;">Enter your enrollment phone number to look up your account.</div>
+      <div class="lf-group"><label>Phone Number (used at enrollment)</label><input type="tel" id="statusPhone" placeholder="+237 6XX XXX XXX"></div>
+      <button class="btn-login" onclick="checkStatus()">🔍 Check My Status</button>
+    </div>
+    <div class="login-links">
+      <a href="index.html">← Back to Website</a>
+      <a href="#" onclick="switchLoginTab('register', document.querySelectorAll('.login-tab')[1]); return false;">Forgot Password?</a>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-row">
+      <div class="sidebar-logo-icon" id="sideLogoIcon">NX</div>
+      <div>
+        <div class="sidebar-brand">NEXXIA<span> TECH</span><small>STUDENT PORTAL</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="student-profile-card">
+    <div class="student-avatar" id="sideAvatar">?</div>
+    <div><div class="student-name" id="sideName">Student</div><div class="student-course" id="sideCourse">Loading...</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-title">Learning</div>
+    <button class="sidebar-link active" onclick="showPage('dashboard',this)"><span class="sidebar-icon">🏠</span>My Dashboard</button>
+    <button class="sidebar-link" onclick="showPage('mycourses',this)"><span class="sidebar-icon">📚</span>My Courses</button>
+    <button class="sidebar-link" onclick="showPage('resources',this)"><span class="sidebar-icon">📁</span>Resources</button>
+    <button class="sidebar-link" onclick="showPage('catalog',this)"><span class="sidebar-icon">🛒</span>Course Catalog</button>
+    <div class="nav-group-title">Achievements</div>
+    <button class="sidebar-link" onclick="showPage('exams',this)"><span class="sidebar-icon">📝</span>Exams</button>
+    <button class="sidebar-link" onclick="showPage('certificates',this)"><span class="sidebar-icon">🏆</span>My Certificates</button>
+    <div class="nav-group-title">Account</div>
+    <button class="sidebar-link" onclick="showPage('profile',this)"><span class="sidebar-icon">👤</span>My Profile</button>
+  </nav>
+  <div class="sidebar-footer">
+    <a class="sidebar-footer-link" href="index.html" target="_blank">🌐 Main Website</a>
+    <a class="sidebar-footer-link" href="index.html#payment" target="_blank">📝 Enroll New Course</a>
+    <button class="sidebar-footer-link" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="hamburger-btn" onclick="toggleSidebar()">☰</button>
+      <span class="topbar-title" id="pageTitle">My Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" class="t-btn btn-site">🌐 Website</a>
+      <a href="index.html#payment" class="t-btn btn-enroll">+ Enroll</a>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header"><h2 id="dashWelcome">Welcome back! 👋</h2><p id="dashSub">Here's your learning overview.</p></div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-card-icon">📚</div><div class="stat-card-num"><span id="statCoursesEnrolled">0</span></div><div class="stat-card-label">Courses Enrolled</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🏆</div><div class="stat-card-num"><span id="statCertsEarned">0</span></div><div class="stat-card-label">Certificates</div></div>
+      <div class="stat-card"><div class="stat-card-icon">📝</div><div class="stat-card-num"><span id="statExamsTaken">0</span></div><div class="stat-card-label">Exams Taken</div></div>
+    </div>
+    <div class="panel-grid">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">My Enrolled Course</div></div>
+        <div id="dashCourseInfo">
+          <div style="text-align:center;padding:24px;color:var(--text-muted);">
+            <div style="font-size:48px;margin-bottom:12px;">📚</div>
+            <div style="margin-bottom:12px;">Not enrolled in any course yet.</div>
+            <a href="index.html#payment" class="catalog-enroll-btn">Enroll Now →</a>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Quick Links</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="catalog-enroll-btn" style="justify-content:center;" onclick="showPage('exams',null)">📝 Take an Exam</button>
+          <button class="catalog-enroll-btn" style="justify-content:center;background:linear-gradient(135deg,var(--accent-gold),#FF8C00);" onclick="showPage('certificates',null)">🏆 My Certificates</button>
+          <button class="catalog-enroll-btn" style="justify-content:center;background:var(--glass);border:1px solid var(--glass-border);color:var(--white);" onclick="showPage('resources',null)">📁 Learning Resources</button>
+        </div>
+      </div>
+    </div>
+    <!-- Announcement from admin -->
+    <div id="dashAnnouncement" style="display:none;"></div>
+  </div>
+
+  <!-- ══ MY COURSES ══ -->
+  <div class="page" id="page-mycourses">
+    <div class="page-header"><h2>📚 My Courses</h2><p>Your enrolled courses and learning progress.</p></div>
+    <div id="myCoursesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+      <div style="color:var(--text-muted);font-size:13px;padding:20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;text-align:center;">No courses enrolled yet. <a href="index.html#payment" style="color:var(--accent-cyan);">Enroll now →</a></div>
+    </div>
+  </div>
+
+  <!-- ══ RESOURCES ══ -->
+  <div class="page" id="page-resources">
+    <div class="page-header"><h2>📁 Learning Resources</h2><p>Materials, videos and documents uploaded by your instructors.</p></div>
+    <div class="resource-tabs">
+      <button class="resource-tab active" onclick="switchResourceTab('videos',this)">🎬 Videos</button>
+      <button class="resource-tab" onclick="switchResourceTab('docs',this)">📄 Documents</button>
+      <button class="resource-tab" onclick="switchResourceTab('gallery',this)">📸 Gallery</button>
+    </div>
+    <div class="resource-panel active" id="rpanel-videos">
+      <div id="resourceVideos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;"></div>
+    </div>
+    <div class="resource-panel" id="rpanel-docs">
+      <div id="resourceDocs"></div>
+    </div>
+    <div class="resource-panel" id="rpanel-gallery">
+      <div id="resourceGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ══ CATALOG ══ -->
+  <div class="page" id="page-catalog">
+    <div class="page-header"><h2>🛒 Course Catalog</h2><p>Browse all available courses. Enroll to access your student portal content.</p></div>
+    <div class="catalog-grid" id="catalogGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ══ EXAMS ══ -->
+  <div class="page" id="page-exams">
+    <div class="page-header"><h2>📝 Exams</h2><p>Take your course exam. Pass to earn your certificate automatically.</p></div>
+    <div id="examsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;"></div>
+  </div>
+
+  <!-- ══ CERTIFICATES ══ -->
+  <div class="page" id="page-certificates">
+    <div class="page-header"><h2>🏆 My Certificates</h2><p>Your earned certificates. Download, print or share to LinkedIn.</p></div>
+    <div id="certsGrid"></div>
+    <div id="certsEmpty" style="display:none;text-align:center;padding:40px;background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;">
+      <div style="font-size:48px;margin-bottom:12px;">🎓</div>
+      <div style="font-family:Syne,sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;">No Certificates Yet</div>
+      <div style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">Take your course exam and score 60%+ to earn your certificate.</div>
+      <button class="catalog-enroll-btn" onclick="showPage('exams',null)">📝 Take an Exam</button>
+    </div>
+  </div>
+
+  <!-- ══ PROFILE ══ -->
+  <div class="page" id="page-profile">
+    <div class="page-header"><h2>👤 My Profile</h2><p>Your account information.</p></div>
+    <div class="panel" style="max-width:540px;">
+      <div class="profile-avatar-big" id="profileAvatarBig">?</div>
+      <div id="profileDetails"></div>
+    </div>
+    <div class="panel" style="max-width:540px;">
+      <div class="panel-header"><div class="panel-title">Change Password</div></div>
+      <div style="margin-bottom:14px;"><label style="font-size:11px;font-weight:700;color:var(--blue-ice);letter-spacing:0.5px;text-transform:uppercase;display:block;margin-bottom:7px;">New Password</label><input type="password" id="newPass" placeholder="Min 6 characters" style="width:100%;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--white);font-family:DM Sans,sans-serif;font-size:13px;outline:none;"></div>
+      <button class="catalog-enroll-btn" onclick="changeStudentPass()">🔐 Update Password</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── GLOBALS ───────────────────────────────────────────────────────────────────
+let currentStudent = null;
+let currentPage = 'dashboard';
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const settings = JSON.parse(localStorage.getItem('nexxia_settings') || '{}');
+  if (settings.logoData) {
+    const img = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`;
+    document.getElementById('loginLogoIcon').innerHTML = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`;
+    document.getElementById('sideLogoIcon').innerHTML = img;
+  }
+  buildCatalog();
+  buildResources();
+});
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────────
+function switchLoginTab(tab, btn) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+function doLogin() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!phone || !pass) { showLoginError('Please enter your phone number and password.'); return; }
+
+  const students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  const student = students.find(s =>
+    s.phone.replace(/\s/g,'') === phone.replace(/\s/g,'') && s.password === pass
+  );
+
+  if (student) {
+    currentStudent = student;
+    document.getElementById('loginScreen').style.display = 'none';
+    setupPortal();
+  } else {
+    // Check if phone exists but password is wrong
+    const phoneMatch = students.find(s => s.phone.replace(/\s/g,'') === phone.replace(/\s/g,''));
+    if (phoneMatch) {
+      showLoginError('❌ Wrong password. Your password was shown on screen right after enrollment. Check your saved credentials or use the "Forgot Password" link below.');
+    } else {
+      showLoginError('❌ No account found for this number. Please enroll on the website first — your credentials appear immediately after enrolling.');
+    }
+  }
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('loginError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function checkStatus() {
+  const phone = document.getElementById('statusPhone').value.trim();
+  const el = document.getElementById('statusMsg');
+  if (!phone) { el.textContent = '⚠️ Please enter your phone number.'; el.style.display = 'block'; return; }
+
+  const students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  const student = students.find(s => s.phone.replace(/\s/g,'') === phone.replace(/\s/g,''));
+
+  if (student) {
+    el.style.background = 'rgba(0,212,106,0.08)';
+    el.style.borderColor = 'rgba(0,212,106,0.3)';
+    el.style.color = 'var(--accent-green)';
+    el.textContent = '✅ Account found! Go to the Login tab and enter your phone number + the password you received when you enrolled.';
+  } else {
+    el.style.color = 'var(--accent-red)';
+    el.style.background = 'rgba(255,77,109,0.06)';
+    el.textContent = '❌ No account found for this number. Please enroll on the website — your password and login credentials appear immediately after submitting the enrollment form.';
+  }
+  el.style.display = 'block';
+}
+
+function doLogout() {
+  currentStudent = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginPhone').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+// ── PORTAL SETUP ──────────────────────────────────────────────────────────────
+function setupPortal() {
+  const s = currentStudent;
+  const initials = s.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sideAvatar').textContent = initials;
+  document.getElementById('sideName').textContent = s.name;
+  document.getElementById('sideCourse').textContent = (s.course || '').split('—')[0].slice(0,28);
+  document.getElementById('dashWelcome').textContent = 'Welcome back, ' + s.name.split(' ')[0] + '! 👋';
+  document.getElementById('dashSub').textContent = 'Enrolled: ' + (s.course || 'N/A').split('—')[0];
+  document.getElementById('profileAvatarBig').textContent = initials;
+
+  const settings = JSON.parse(localStorage.getItem('nexxia_settings') || '{}');
+  if (settings.logoData) {
+    document.getElementById('sideLogoIcon').innerHTML = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`;
+  }
+
+  // Announcement
+  if (settings.announcement) {
+    const ann = document.getElementById('dashAnnouncement');
+    ann.style.display = 'block';
+    ann.innerHTML = `<div style="background:linear-gradient(135deg,rgba(14,77,138,0.4),rgba(0,212,255,0.08));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:16px 20px;font-size:14px;font-weight:600;">📢 ${settings.announcement}</div>`;
+  }
+
+  loadStats();
+  loadDashCourse();
+  buildExams();
+  loadCertificates();
+  buildProfile();
+  buildResources();
+}
+
+function loadStats() {
+  const s = currentStudent;
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const results = JSON.parse(localStorage.getItem('nexxia_exam_results') || '[]');
+  const myCerts = certs.filter(c => c.student === s.name);
+  const myExams = results.filter(r => r.student === s.name);
+  document.getElementById('statCoursesEnrolled').textContent = s.course ? '1' : '0';
+  document.getElementById('statCertsEarned').textContent = myCerts.length;
+  document.getElementById('statExamsTaken').textContent = myExams.length;
+}
+
+function loadDashCourse() {
+  const s = currentStudent;
+  if (!s.course) return;
+  const courseName = s.course.split('—')[0].trim();
+  const icons = {'Web Development':'🌐','Graphic Design':'🎨','Mobile App Dev':'📱','Cybersecurity':'🔐','Data Science & AI':'🤖','Cloud Computing':'☁️'};
+  const icon = icons[courseName] || '📚';
+  const results = JSON.parse(localStorage.getItem('nexxia_exam_results') || '[]');
+  const myResults = results.filter(r => r.student === s.name && r.course === courseName);
+  const bestScore = myResults.length ? Math.max(...myResults.map(r => r.score)) : 0;
+  const progress = bestScore > 0 ? Math.min(bestScore, 100) : 10;
+
+  document.getElementById('dashCourseInfo').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+      <div style="font-size:40px;">${icon}</div>
+      <div><div style="font-family:Syne,sans-serif;font-weight:700;font-size:17px;">${courseName}</div><div style="font-size:12px;color:var(--text-muted);">Enrolled: ${s.enrollDate}</div></div>
+    </div>
+    <div><div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div><div class="progress-label">${bestScore > 0 ? 'Best score: '+bestScore+'%' : 'Exam not attempted yet'}</div></div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="catalog-enroll-btn" onclick="showPage('exams',null)">📝 Take Exam</button>
+      <button class="catalog-enroll-btn" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--white);" onclick="showPage('resources',null)">📁 Resources</button>
+    </div>`;
+
+  // My Courses page
+  document.getElementById('myCoursesGrid').innerHTML = `<div class="course-card">
+    <div class="course-thumb">${icon}</div>
+    <div class="course-body">
+      <div class="course-title">${courseName}</div>
+      <div class="course-meta-row"><span class="course-meta-tag">Enrolled: ${s.enrollDate}</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="progress-label" style="margin-bottom:12px;">${bestScore > 0 ? bestScore+'% best score' : 'Not attempted'}</div>
+      <button class="catalog-enroll-btn" onclick="showPage('exams',null)">📝 Take Exam</button>
+    </div>
+  </div>`;
+}
+
+// ── CATALOG ───────────────────────────────────────────────────────────────────
+function buildCatalog() {
+  const courses = [
+    {title:'Web Development',icon:'🌐',desc:'HTML, CSS, JavaScript, React & Node.js.',price:'75,000',dur:'12 Weeks'},
+    {title:'Graphic Design',icon:'🎨',desc:'Adobe Suite, Figma, UI/UX design.',price:'55,000',dur:'8 Weeks'},
+    {title:'Mobile App Dev',icon:'📱',desc:'Flutter & React Native cross-platform.',price:'85,000',dur:'10 Weeks'},
+    {title:'Cybersecurity',icon:'🔐',desc:'Ethical hacking, network defense.',price:'90,000',dur:'12 Weeks'},
+    {title:'Data Science & AI',icon:'🤖',desc:'Python, ML, data visualization & AI.',price:'95,000',dur:'14 Weeks'},
+    {title:'Cloud Computing',icon:'☁️',desc:'AWS, Azure & GCP cloud platforms.',price:'80,000',dur:'10 Weeks'},
+  ];
+  const customCourses = JSON.parse(localStorage.getItem('nexxia_courses') || '[]');
+  const all = [...courses, ...customCourses.map(c => ({title:c.title,icon:c.icon||'📚',desc:c.desc||'',price:Number(c.price).toLocaleString(),dur:c.duration}))];
+  document.getElementById('catalogGrid').innerHTML = all.map(c => `<div class="catalog-card">
+    <div class="catalog-icon">${c.icon}</div>
+    <div class="catalog-title">${c.title}</div>
+    <div class="catalog-desc">${c.desc}</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">⏱ ${c.dur} &nbsp;·&nbsp; <span style="color:var(--accent-gold);font-weight:700;">${c.price} XAF</span></div>
+    <a href="index.html#payment" class="catalog-enroll-btn" target="_blank">Enroll Now →</a>
+  </div>`).join('');
+}
+
+// ── RESOURCES ─────────────────────────────────────────────────────────────────
+function buildResources() {
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{}');
+  // Videos
+  const videos = media.videos || [];
+  document.getElementById('resourceVideos').innerHTML = videos.length ? videos.map(v => `<div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">▶</div><div><div style="font-weight:600;margin-bottom:3px;">${v.title}</div><div style="font-size:12px;color:var(--text-muted);">${v.dur} · NEXXIA TECH</div></div></div>`).join('') : '<div style="padding:24px;text-align:center;color:var(--text-muted);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;">No videos uploaded yet. Check back soon!</div>';
+  // Docs
+  const docs = media.docs || [];
+  document.getElementById('resourceDocs').innerHTML = docs.length ? docs.map(d => `<div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;cursor:pointer;"><span style="font-size:24px;">📄</span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">${d.name}</div><div style="font-size:11px;color:var(--text-muted);">${d.size}</div></div></div>`).join('') : '<div style="padding:24px;text-align:center;color:var(--text-muted);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;">No documents uploaded yet.</div>';
+  // Gallery
+  const photos = media.photos || [];
+  document.getElementById('resourceGallery').innerHTML = photos.length ? photos.map(p => `<div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--glass-border);"><img src="${p}" style="width:100%;height:100%;object-fit:cover;"></div>`).join('') : '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;">No photos in gallery yet.</div>';
+}
+
+// ── EXAMS ─────────────────────────────────────────────────────────────────────
+function buildExams() {
+  const s = currentStudent;
+  const results = JSON.parse(localStorage.getItem('nexxia_exam_results') || '[]');
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const icons = {'Web Development':'🌐','Graphic Design':'🎨','Mobile App Dev':'📱','Cybersecurity':'🔐','Data Science & AI':'🤖','Cloud Computing':'☁️'};
+  const courseDurs = {'Web Development':'12 Weeks','Graphic Design':'8 Weeks','Mobile App Dev':'10 Weeks','Cybersecurity':'12 Weeks','Data Science & AI':'14 Weeks','Cloud Computing':'10 Weeks'};
+  let courseList = Object.keys(icons);
+  const customCourses = JSON.parse(localStorage.getItem('nexxia_courses') || '[]');
+  customCourses.forEach(c => { courseList.push(c.title); icons[c.title] = c.icon||'📚'; });
+  const sname = s ? s.name : '';
+
+  document.getElementById('examsGrid').innerHTML = courseList.map(cname => {
+    const icon = icons[cname] || '📚';
+    const dur = courseDurs[cname] || '';
+    const myResults = results.filter(r => r.student === sname && r.course === cname);
+    const bestResult = myResults.length ? myResults.reduce((a,b) => a.score > b.score ? a : b) : null;
+    const hasCert = certs.find(c => c.student === sname && c.course === cname);
+    const statusBadge = hasCert
+      ? '<span class="badge badge-green">✓ Certified</span>'
+      : (bestResult ? `<span class="badge badge-gold" style="background:rgba(240,165,0,0.15);color:var(--accent-gold);">Best: ${bestResult.score}%</span>` : '<span class="badge badge-cyan">Not attempted</span>');
+    const examUrl = `exam.html?course=${encodeURIComponent(cname)}&student=${encodeURIComponent(sname)}`;
+    const certUrl = hasCert ? `certificate.html?course=${encodeURIComponent(cname)}&student=${encodeURIComponent(sname)}&score=${hasCert.score}&date=${encodeURIComponent(hasCert.date)}` : '';
+    return `<div class="panel" style="margin-bottom:0;text-align:center;">
+      <div style="font-size:36px;margin-bottom:10px;">${icon}</div>
+      ${statusBadge}
+      <div style="font-family:Syne,sans-serif;font-size:15px;font-weight:800;margin:10px 0 6px;">${cname}</div>
+      ${dur ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">⏱ ${dur} · 20 Questions</div>` : '<div style="margin-bottom:14px;"></div>'}
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="${examUrl}" class="catalog-enroll-btn" style="justify-content:center;text-decoration:none;">📝 ${bestResult?'Retake Exam':'Take Exam'}</a>
+        ${hasCert ? `<a href="${certUrl}" class="catalog-enroll-btn" style="justify-content:center;text-decoration:none;background:linear-gradient(135deg,var(--accent-gold),#FF8C00);">🏆 View Certificate</a>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── CERTIFICATES ──────────────────────────────────────────────────────────────
+function loadCertificates() {
+  const s = currentStudent;
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const myCerts = s ? certs.filter(c => c.student === s.name) : [];
+  const grid = document.getElementById('certsGrid');
+  const empty = document.getElementById('certsEmpty');
+  if (!myCerts.length) { grid.style.display = 'none'; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  grid.style.display = 'grid';
+  grid.style.gridTemplateColumns = 'repeat(auto-fill,minmax(260px,1fr))';
+  grid.style.gap = '16px';
+  const icons = {'Web Development':'🌐','Graphic Design':'🎨','Mobile App Dev':'📱','Cybersecurity':'🔐','Data Science & AI':'🤖','Cloud Computing':'☁️'};
+  grid.innerHTML = myCerts.map(c => {
+    const icon = icons[c.course] || '🏆';
+    const grade = c.score >= 90 ? 'Distinction' : c.score >= 80 ? 'Merit' : 'Pass';
+    const link = `certificate.html?course=${encodeURIComponent(c.course)}&student=${encodeURIComponent(c.student)}&score=${c.score}&date=${encodeURIComponent(c.date)}`;
+    return `<div class="panel" style="margin-bottom:0;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">${icon}</div>
+      <div style="font-family:Syne,sans-serif;font-size:16px;font-weight:800;margin-bottom:4px;">${c.course}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">${grade} · ${c.score}% · ${c.date}</div>
+      <div style="font-size:11px;color:var(--accent-cyan);margin-bottom:14px;">ID: ${c.id}</div>
+      <a href="${link}" class="catalog-enroll-btn" style="text-decoration:none;display:inline-flex;">🏆 View Certificate</a>
+    </div>`;
+  }).join('');
+}
+
+// ── PROFILE ───────────────────────────────────────────────────────────────────
+function buildProfile() {
+  const s = currentStudent;
+  document.getElementById('profileDetails').innerHTML = [
+    ['Full Name', s.name],
+    ['Phone (Login)', s.phone],
+    ['Email', s.email || 'Not provided'],
+    ['Enrolled Course', (s.course || 'None').split('—')[0]],
+    ['Enrollment Date', s.enrollDate],
+    ['Student ID', s.id || 'N/A'],
+  ].map(([label, val]) => `<div class="profile-info-row"><div class="profile-info-label">${label}</div><div class="profile-info-val">${val}</div></div>`).join('');
+}
+
+function changeStudentPass() {
+  const newPass = document.getElementById('newPass').value.trim();
+  if (newPass.length < 6) { showToast('⚠️ Min 6 characters'); return; }
+  const students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  const idx = students.findIndex(s => s.phone === currentStudent.phone);
+  if (idx >= 0) {
+    students[idx].password = newPass;
+    currentStudent.password = newPass;
+    localStorage.setItem('nexxia_students', JSON.stringify(students));
+    showToast('✅ Password updated!');
+    document.getElementById('newPass').value = '';
+  }
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+const titles = {dashboard:'My Dashboard',mycourses:'My Courses',resources:'Resources',catalog:'Course Catalog',certificates:'My Certificates',exams:'Exams',profile:'My Profile'};
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = titles[id] || id;
+  document.getElementById('sidebar').classList.remove('open');
+  currentPage = id;
+  if (id === 'exams') buildExams();
+  if (id === 'certificates') loadCertificates();
+  if (id === 'resources') buildResources();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ── RESOURCE TABS ─────────────────────────────────────────────────────────────
+function switchResourceTab(tab, btn) {
+  document.querySelectorAll('.resource-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.resource-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rpanel-' + tab).classList.add('active');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>

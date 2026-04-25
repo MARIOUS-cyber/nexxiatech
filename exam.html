@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXXIA TECH — Course Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#020b18;--blue-dark:#071a2f;--blue-mid:#0a2a4a;
+  --blue-core:#0e4d8a;--blue-bright:#1a7fd4;--blue-electric:#2ba3f5;
+  --blue-glow:#5cc8ff;--blue-ice:#a8deff;--accent-cyan:#00d4ff;
+  --accent-gold:#f0a500;--accent-green:#00d46a;--accent-red:#ff4d6d;
+  --white:#fff;--text-muted:#7fa8c9;
+  --glass:rgba(10,42,74,0.6);--glass-border:rgba(43,163,245,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(43,163,245,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(43,163,245,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:orbFloat 14s ease-in-out infinite;}
+.bg-orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(14,77,138,0.4),transparent);top:-100px;left:-100px;}
+.bg-orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,0.1),transparent);bottom:-100px;right:-100px;animation-delay:-7s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-20px);}}
+
+/* ── TOPBAR ── */
+.topbar{padding:13px 32px;background:rgba(2,11,24,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;overflow:hidden;}
+.logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:1px;}
+.logo-text span{color:var(--accent-cyan);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.timer-wrap{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:100px;background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.25);}
+.timer-icon{font-size:16px;}
+.timer-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#ff4d6d;min-width:52px;text-align:center;}
+.timer-text.warning{animation:timerPulse 1s infinite;}
+@keyframes timerPulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.progress-pill{padding:7px 16px;border-radius:100px;background:var(--glass);border:1px solid var(--glass-border);font-size:12px;font-weight:600;color:var(--blue-ice);}
+.btn-link{padding:8px 16px;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass);color:var(--blue-ice);font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.btn-link:hover{background:rgba(43,163,245,0.15);}
+
+/* ── SCREENS ── */
+.screen{display:none;position:relative;z-index:1;}
+.screen.active{display:block;}
+
+/* ── INTRO ── */
+.intro-wrap{max-width:700px;margin:60px auto;padding:0 20px;}
+.intro-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:48px;backdrop-filter:blur(16px);text-align:center;}
+.intro-icon{font-size:64px;margin-bottom:20px;}
+.intro-course-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:100px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);font-size:13px;font-weight:600;color:var(--accent-cyan);margin-bottom:20px;letter-spacing:0.5px;}
+.intro-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;margin-bottom:12px;line-height:1.2;}
+.intro-sub{color:var(--text-muted);font-size:15px;line-height:1.7;margin-bottom:32px;}
+.intro-rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;text-align:left;}
+.rule-item{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:12px;}
+.rule-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.rule-text{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.5;}
+.rule-text strong{color:var(--white);}
+.btn-start{padding:15px 40px;border-radius:12px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;border:none;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px;box-shadow:0 8px 28px rgba(0,212,255,0.25);}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,212,255,0.4);}
+
+/* ── EXAM ── */
+.exam-wrap{max-width:780px;margin:0 auto;padding:32px 20px 60px;}
+
+/* Progress bar */
+.exam-progress-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-bottom:28px;overflow:hidden;}
+.exam-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue-bright),var(--accent-cyan));border-radius:2px;transition:width 0.4s ease;}
+
+/* Question card */
+.q-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:36px;backdrop-filter:blur(14px);margin-bottom:24px;animation:slideIn 0.4s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.q-num{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);}
+.q-category{padding:4px 12px;border-radius:100px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.15);font-size:11px;font-weight:600;color:var(--accent-cyan);}
+.q-text{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;line-height:1.4;margin-bottom:28px;}
+.q-options{display:flex;flex-direction:column;gap:12px;}
+.q-option{padding:16px 20px;border-radius:12px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.03);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:14px;font-size:15px;}
+.q-option:hover{border-color:rgba(43,163,245,0.5);background:rgba(43,163,245,0.08);transform:translateX(4px);}
+.q-option.selected{border-color:var(--blue-electric);background:rgba(43,163,245,0.15);}
+.q-option.selected .opt-bullet{background:var(--blue-electric);border-color:var(--blue-electric);color:#fff;}
+.q-option.correct{border-color:var(--accent-green)!important;background:rgba(0,212,106,0.1)!important;}
+.q-option.correct .opt-bullet{background:var(--accent-green);border-color:var(--accent-green);color:#fff;}
+.q-option.wrong{border-color:var(--accent-red)!important;background:rgba(255,77,109,0.08)!important;}
+.q-option.wrong .opt-bullet{background:var(--accent-red);border-color:var(--accent-red);color:#fff;}
+.opt-bullet{width:32px;height:32px;border-radius:50%;border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;flex-shrink:0;transition:all 0.2s;color:var(--text-muted);}
+.q-feedback{margin-top:16px;padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.6;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.correct-fb{background:rgba(0,212,106,0.1);border:1px solid rgba(0,212,106,0.25);color:rgba(255,255,255,0.85);}
+.q-feedback.wrong-fb{background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.2);color:rgba(255,255,255,0.85);}
+
+/* NAV BUTTONS */
+.exam-nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.btn-nav{padding:13px 28px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-prev{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);}
+.btn-prev:hover:not(:disabled){background:rgba(255,255,255,0.1);color:var(--white);}
+.btn-prev:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-next{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;box-shadow:0 6px 20px rgba(0,212,255,0.2);}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,212,255,0.35);}
+.btn-submit{background:linear-gradient(135deg,var(--accent-green),#00A855);color:#fff;box-shadow:0 6px 20px rgba(0,212,106,0.25);}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,212,106,0.4);}
+
+/* Question navigator */
+.q-navigator{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;margin-top:20px;}
+.q-nav-dot{width:32px;height:32px;border-radius:8px;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:all 0.2s;color:var(--text-muted);}
+.q-nav-dot:hover{border-color:var(--blue-electric);}
+.q-nav-dot.answered{background:rgba(43,163,245,0.15);border-color:var(--blue-electric);color:var(--white);}
+.q-nav-dot.active-dot{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));border-color:transparent;color:#fff;}
+
+/* ── RESULTS ── */
+.results-wrap{max-width:720px;margin:40px auto;padding:0 20px 60px;}
+.result-hero{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:48px;backdrop-filter:blur(14px);text-align:center;margin-bottom:22px;}
+.result-icon{font-size:72px;margin-bottom:20px;animation:bounceIn 0.6s ease;}
+@keyframes bounceIn{0%{transform:scale(0);}60%{transform:scale(1.15);}100%{transform:scale(1);}}
+.result-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;font-size:14px;font-weight:700;margin-bottom:20px;letter-spacing:0.5px;}
+.result-badge.pass{background:rgba(0,212,106,0.12);border:1px solid rgba(0,212,106,0.3);color:var(--accent-green);}
+.result-badge.fail{background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.2);color:var(--accent-red);}
+.result-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;margin-bottom:10px;}
+.result-sub{color:var(--text-muted);font-size:15px;line-height:1.6;margin-bottom:32px;}
+.score-ring-wrap{display:flex;justify-content:center;margin-bottom:28px;}
+.score-ring{width:160px;height:160px;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring-bg{stroke:rgba(255,255,255,0.08);}
+.score-ring-fill{transition:stroke-dashoffset 1.5s ease;}
+.score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-ring-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;}
+.score-ring-label{font-size:12px;color:var(--text-muted);letter-spacing:1px;}
+.result-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px;}
+.r-stat{padding:16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);}
+.r-stat-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:4px;}
+.r-stat-label{font-size:11px;color:var(--text-muted);}
+.result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.r-btn{padding:13px 28px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:all 0.2s;border:none;display:inline-flex;align-items:center;gap:8px;}
+.r-btn-primary{background:linear-gradient(135deg,var(--accent-gold),#FF8C00);color:#fff;box-shadow:0 6px 24px rgba(240,165,0,0.3);}
+.r-btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(240,165,0,0.45);}
+.r-btn-retry{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;}
+.r-btn-retry:hover{transform:translateY(-1px);}
+.r-btn-portal{background:var(--glass);border:1px solid var(--glass-border);color:var(--white);}
+.r-btn-portal:hover{background:rgba(43,163,245,0.12);}
+
+/* Review section */
+.review-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:28px;backdrop-filter:blur(14px);}
+.review-card h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:20px;}
+.review-item{padding:16px;border-radius:12px;margin-bottom:10px;border:1px solid;}
+.review-item.correct-r{background:rgba(0,212,106,0.05);border-color:rgba(0,212,106,0.2);}
+.review-item.wrong-r{background:rgba(255,77,109,0.05);border-color:rgba(255,77,109,0.15);}
+.review-q-text{font-size:14px;font-weight:600;margin-bottom:8px;}
+.review-answer-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:4px;}
+.review-label{font-weight:700;min-width:80px;color:var(--text-muted);}
+.review-val-correct{color:var(--accent-green);font-weight:600;}
+.review-val-wrong{color:var(--accent-red);}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:linear-gradient(135deg,var(--blue-core),var(--blue-bright));color:#fff;padding:12px 22px;border-radius:100px;font-size:13px;font-weight:500;z-index:9999;transition:transform 0.3s;box-shadow:0 8px 28px rgba(0,0,0,0.35);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@media(max-width:600px){
+  .intro-rules{grid-template-columns:1fr;}
+  .result-stats-row{grid-template-columns:1fr 1fr;}
+  .topbar{padding:10px 16px;}
+  .timer-text{font-size:13px;}
+  .q-navigator{grid-template-columns:repeat(5,1fr);}
+  .q-text{font-size:17px;}
+  .exam-wrap,.results-wrap,.intro-wrap{padding-left:12px;padding-right:12px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="topbar-logo" href="index.html">
+    <div class="logo-icon" id="navLogoIcon">NX</div>
+    <span class="logo-text">NEXXIA<span> TECH</span></span>
+  </a>
+  <div class="topbar-right">
+    <div class="timer-wrap" id="timerWrap" style="display:none;">
+      <span class="timer-icon">⏱</span>
+      <span class="timer-text" id="timerText">30:00</span>
+    </div>
+    <span class="progress-pill" id="progressPill">Question 1 of 20</span>
+    <a href="student.html" class="btn-link">← Portal</a>
+  </div>
+</div>
+
+<!-- INTRO SCREEN -->
+<div class="screen active" id="screen-intro">
+  <div class="intro-wrap">
+    <div class="intro-card">
+      <div class="intro-icon" id="introIcon">📝</div>
+      <div class="intro-course-badge" id="introBadge">Course Exam</div>
+      <div class="intro-title" id="introTitle">Ready to take your exam?</div>
+      <div class="intro-sub" id="introSub">Test your knowledge and earn your NEXXIA TECH certificate. Read the rules before starting.</div>
+      <div class="intro-rules">
+        <div class="rule-item"><div class="rule-icon">❓</div><div class="rule-text"><strong>20 Questions</strong> covering core course concepts and practical knowledge</div></div>
+        <div class="rule-item"><div class="rule-icon">⏱</div><div class="rule-text"><strong>30 Minutes</strong> to complete. Timer starts when you click Begin</div></div>
+        <div class="rule-item"><div class="rule-icon">🎯</div><div class="rule-text"><strong>Pass Mark: 60%</strong> — score 60% or higher to earn your certificate</div></div>
+        <div class="rule-item"><div class="rule-icon">🏆</div><div class="rule-text"><strong>Certificate issued instantly</strong> — download it right after passing</div></div>
+        <div class="rule-item"><div class="rule-icon">🔄</div><div class="rule-text"><strong>Retakes allowed</strong> — you can retake the exam as many times as needed</div></div>
+        <div class="rule-item"><div class="rule-icon">💡</div><div class="rule-text"><strong>Immediate feedback</strong> — see correct answers after each question</div></div>
+      </div>
+      <button class="btn-start" onclick="startExam()">🚀 Begin Exam</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="screen" id="screen-exam">
+  <div class="exam-wrap">
+    <div class="exam-progress-bar"><div class="exam-progress-fill" id="examProgressFill" style="width:0%"></div></div>
+    <div id="questionCard"></div>
+    <div class="exam-nav">
+      <button class="btn-nav btn-prev" id="btnPrev" onclick="navigate(-1)" disabled>← Previous</button>
+      <button class="btn-nav btn-next" id="btnNext" onclick="navigate(1)">Next →</button>
+    </div>
+    <div class="q-navigator" id="qNavigator"></div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="screen" id="screen-results">
+  <div class="results-wrap">
+    <div class="result-hero">
+      <div class="result-icon" id="resultIcon">🎉</div>
+      <div class="result-badge pass" id="resultBadge">PASSED</div>
+      <div class="result-title" id="resultTitle">Congratulations!</div>
+      <div class="result-sub" id="resultSub">You've earned your certificate.</div>
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle class="score-ring-bg" cx="80" cy="80" r="66" fill="none" stroke-width="10"/>
+            <circle class="score-ring-fill" id="scoreRingFill" cx="80" cy="80" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="414.69"/>
+          </svg>
+          <div class="score-ring-text">
+            <div class="score-ring-num" id="scoreRingNum">0%</div>
+            <div class="score-ring-label">SCORE</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-stats-row">
+        <div class="r-stat"><div class="r-stat-num" id="rStatCorrect" style="color:var(--accent-green);">0</div><div class="r-stat-label">Correct</div></div>
+        <div class="r-stat"><div class="r-stat-num" id="rStatWrong" style="color:var(--accent-red);">0</div><div class="r-stat-label">Incorrect</div></div>
+        <div class="r-stat"><div class="r-stat-num" id="rStatGrade">—</div><div class="r-stat-label">Grade</div></div>
+      </div>
+      <div class="result-btns" id="resultBtns"></div>
+    </div>
+    <div class="review-card">
+      <h3>📋 Exam Review</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── QUESTION BANK ─────────────────────────────────────────────────────────────
+var QUESTION_BANK = {
+  'Web Development': [
+    {q:'What does HTML stand for?',opts:['HyperText Markup Language','HighText Machine Language','Hyperlink and Text Markup Language','Home Tool Markup Language'],ans:0,cat:'Fundamentals',exp:'HTML stands for HyperText Markup Language — the standard markup language for creating web pages.'},
+    {q:'Which CSS property is used to change the text color?',opts:['font-color','text-color','color','background-color'],ans:2,cat:'CSS',exp:'The "color" property sets the text color in CSS.'},
+    {q:'What is the correct JavaScript syntax to change the content of a HTML element with id "demo"?',opts:['document.getElementById("demo").innerHTML = "Hello";','document.getElement("demo").innerHTML = "Hello";','#demo.innerHTML = "Hello";','document.demo.innerHTML = "Hello";'],ans:0,cat:'JavaScript',exp:'document.getElementById() is the correct method to target HTML elements by ID.'},
+    {q:'Which HTML tag is used to define an internal style sheet?',opts:['<css>','<script>','<style>','<link>'],ans:2,cat:'HTML',exp:'The <style> tag is used to define CSS rules within an HTML document.'},
+    {q:'What does "responsive design" mean?',opts:['A website that loads fast','A website that looks good on all devices','A website with animations','A website that uses React'],ans:1,cat:'Design',exp:'Responsive design means creating websites that adapt and look good on all screen sizes and devices.'},
+    {q:'Which JavaScript framework is developed by Facebook (Meta)?',opts:['Angular','Vue.js','React','Svelte'],ans:2,cat:'Frameworks',exp:'React is developed and maintained by Meta (formerly Facebook).'},
+    {q:'What is the purpose of CSS Flexbox?',opts:['Adding animations','Creating database connections','Layout and alignment of elements','Adding JavaScript events'],ans:2,cat:'CSS',exp:'CSS Flexbox is a layout model that allows flexible arrangement of elements in a container.'},
+    {q:'Which protocol is used for secure data transfer over the internet?',opts:['HTTP','FTP','HTTPS','SMTP'],ans:2,cat:'Web Protocols',exp:'HTTPS (HyperText Transfer Protocol Secure) encrypts data in transit for secure communication.'},
+    {q:'What is Node.js?',opts:['A JavaScript library','A runtime environment for executing JavaScript server-side','A CSS framework','A database system'],ans:1,cat:'Backend',exp:'Node.js is a JavaScript runtime built on Chrome\'s V8 engine that allows running JS on the server side.'},
+    {q:'What does DOM stand for?',opts:['Document Object Model','Document Oriented Markup','Data Object Manager','Dynamic Object Mode'],ans:0,cat:'JavaScript',exp:'DOM stands for Document Object Model — a programming interface for HTML documents.'},
+    {q:'Which method is used to make an HTTP request in modern JavaScript?',opts:['XMLHttpRequest','ajax()','fetch()','httpGet()'],ans:2,cat:'JavaScript',exp:'The fetch() API is the modern, promise-based way to make HTTP requests in JavaScript.'},
+    {q:'What is the purpose of a CSS media query?',opts:['To query a database','To apply styles based on screen size or device features','To make HTTP requests','To import fonts'],ans:1,cat:'CSS',exp:'CSS media queries apply different styles based on conditions like screen width, enabling responsive design.'},
+    {q:'In Git, what command is used to save changes locally?',opts:['git save','git push','git commit','git merge'],ans:2,cat:'Version Control',exp:'git commit saves your staged changes to the local repository with a message.'},
+    {q:'What is a REST API?',opts:['A type of database','A UI framework','An architectural style for designing networked applications','A testing tool'],ans:2,cat:'Backend',exp:'REST (Representational State Transfer) is an architectural style for building scalable web APIs.'},
+    {q:'Which HTML5 element is used for navigation links?',opts:['<div>','<nav>','<header>','<section>'],ans:1,cat:'HTML',exp:'The <nav> element defines a section of navigation links.'},
+    {q:'What does "JSON" stand for?',opts:['Java Serialized Object Notation','JavaScript Object Notation','JavaScript Oriented Notation','Java Standard Output Notation'],ans:1,cat:'Data Formats',exp:'JSON stands for JavaScript Object Notation — a lightweight data interchange format.'},
+    {q:'What is the purpose of a package.json file in a Node.js project?',opts:['Store user data','Define project metadata and manage dependencies','Configure the database','Store CSS styles'],ans:1,cat:'Node.js',exp:'package.json holds project metadata and lists dependencies managed by npm.'},
+    {q:'Which CSS unit is relative to the font size of the root element?',opts:['px','em','rem','vh'],ans:2,cat:'CSS',exp:'"rem" (root em) is relative to the root element\'s font size, making it useful for scalable layouts.'},
+    {q:'What is the purpose of webpack in modern web development?',opts:['Testing JavaScript code','Managing databases','Bundling JavaScript modules and assets','Styling components'],ans:2,cat:'Tooling',exp:'Webpack is a module bundler that compiles JS modules and assets into optimized bundles for the browser.'},
+    {q:'What is React\'s Virtual DOM?',opts:['A direct copy of the real DOM','A lightweight in-memory representation of the real DOM used for performance optimization','A browser extension','A CSS framework'],ans:1,cat:'React',exp:'React\'s Virtual DOM is an in-memory representation that React updates efficiently before syncing with the real DOM.'}
+  ],
+  'Graphic Design': [
+    {q:'What does RGB stand for in color models?',opts:['Red, Green, Blue','Red, Gray, Black','Right, Green, Base','Red, Gold, Brown'],ans:0,cat:'Color Theory',exp:'RGB stands for Red, Green, Blue — the primary colors of light used in digital displays.'},
+    {q:'Which file format supports transparent backgrounds?',opts:['JPEG','BMP','PNG','GIF only'],ans:2,cat:'File Formats',exp:'PNG (Portable Network Graphics) supports alpha channel transparency, unlike JPEG.'},
+    {q:'What is the golden ratio approximately equal to?',opts:['1.414','1.618','2.000','1.333'],ans:1,cat:'Design Principles',exp:'The golden ratio is approximately 1.618 and is used in design for aesthetically pleasing proportions.'},
+    {q:'What is kerning in typography?',opts:['The height of letters','The space between specific pairs of letters','The thickness of a font','The line spacing'],ans:1,cat:'Typography',exp:'Kerning adjusts the space between specific pairs of characters for better visual harmony.'},
+    {q:'Which color mode is used for print design?',opts:['RGB','HSB','CMYK','HEX'],ans:2,cat:'Color Theory',exp:'CMYK (Cyan, Magenta, Yellow, Key/Black) is the color model used for print production.'},
+    {q:'What is a vector graphic?',opts:['A photo-based image','A graphic made of mathematical paths that scale without losing quality','An animated GIF','A bitmap image'],ans:1,cat:'Fundamentals',exp:'Vector graphics use mathematical equations to define shapes, making them infinitely scalable.'},
+    {q:'What is the main advantage of using Adobe Illustrator over Photoshop?',opts:['Better photo editing','Creates vector graphics that scale infinitely','More color options','Supports more file formats'],ans:1,cat:'Tools',exp:'Illustrator specializes in vector graphics, which scale perfectly at any size without pixelation.'},
+    {q:'What does "DPI" mean in printing?',opts:['Digital Print Interface','Dots Per Inch','Design Print Index','Data Per Image'],ans:1,cat:'Print Design',exp:'DPI (Dots Per Inch) measures print resolution — higher DPI means sharper printed output.'},
+    {q:'Which Figma feature allows multiple designers to work simultaneously?',opts:['Smart Guides','Real-time Collaboration','Component Library','Auto Layout'],ans:1,cat:'Tools',exp:'Figma\'s real-time collaboration lets multiple designers work on the same file simultaneously.'},
+    {q:'What principle states that similar elements should be grouped together?',opts:['Contrast','Proximity','Alignment','Repetition'],ans:1,cat:'Design Principles',exp:'Proximity is the principle that related elements should be grouped close together to show their relationship.'},
+    {q:'What is a mood board used for?',opts:['Tracking project timelines','Gathering visual inspiration and establishing design direction','Wireframing interfaces','Coding prototypes'],ans:1,cat:'Process',exp:'Mood boards compile visual references to define the aesthetic direction of a design project.'},
+    {q:'What is the difference between serif and sans-serif fonts?',opts:['Serif fonts are bold; sans-serif are light','Serif fonts have small decorative strokes at letter ends; sans-serif do not','Serif fonts are digital; sans-serif are for print','No significant difference'],ans:1,cat:'Typography',exp:'Serif fonts have small decorative strokes (serifs) at letter ends. Sans-serif fonts lack these strokes.'},
+    {q:'What does "whitespace" (negative space) achieve in design?',opts:['Wastes space on a page','Creates breathing room, improves readability and focus','Adds more colors','Reduces print costs'],ans:1,cat:'Design Principles',exp:'Whitespace gives elements room to breathe, guides the eye, and improves overall readability.'},
+    {q:'In color theory, what is a complementary color scheme?',opts:['Colors next to each other on the color wheel','Colors opposite each other on the color wheel','Three evenly spaced colors','All warm colors'],ans:1,cat:'Color Theory',exp:'Complementary colors sit directly opposite each other on the color wheel, creating high contrast.'},
+    {q:'What is the purpose of a grid system in design?',opts:['Adding decorative lines','Providing structure and consistency for layout','Creating animations','Exporting files'],ans:1,cat:'Layout',exp:'Grid systems provide structural guidelines to create consistent, aligned layouts.'},
+    {q:'What is UI design primarily concerned with?',opts:['Backend data processing','The visual appearance and interactive elements users interact with','Server architecture','Search engine optimization'],ans:1,cat:'UI/UX',exp:'UI (User Interface) design focuses on the visual and interactive elements a user directly interacts with.'},
+    {q:'Which Adobe tool is best for photo retouching?',opts:['Illustrator','InDesign','Photoshop','Premiere Pro'],ans:2,cat:'Tools',exp:'Adobe Photoshop is the industry standard for photo editing, retouching, and manipulation.'},
+    {q:'What is a "bleed" in print design?',opts:['A red color effect','Extending design elements beyond the trim line to prevent white borders when cut','A font style','A layer effect'],ans:1,cat:'Print Design',exp:'Bleed extends artwork beyond the cut edge to ensure no unprinted edges appear after trimming.'},
+    {q:'What is a logo\'s primary purpose?',opts:['To look decorative','To represent and identify a brand instantly','To display contact info','To show product pricing'],ans:1,cat:'Branding',exp:'A logo is the visual cornerstone of brand identity, designed for immediate recognition.'},
+    {q:'What is an "artboard" in design software?',opts:['A physical drawing board','A defined canvas area representing a page or screen in design software','A color palette','A typography tool'],ans:1,cat:'Tools',exp:'An artboard is a defined workspace/canvas within design software where you create your design.'}
+  ],
+  'Cybersecurity': [
+    {q:'What is a firewall?',opts:['A type of virus','A network security device that monitors and controls incoming and outgoing traffic','A password manager','A type of encryption'],ans:1,cat:'Network Security',exp:'A firewall monitors and filters network traffic based on predefined security rules.'},
+    {q:'What does "phishing" mean?',opts:['Legitimate email marketing','A type of social engineering attack using deceptive emails to steal information','A network scanning technique','A type of encryption'],ans:1,cat:'Social Engineering',exp:'Phishing uses fraudulent communications to trick victims into revealing sensitive information.'},
+    {q:'What is encryption?',opts:['Hiding a file in plain sight','Converting data into a code to prevent unauthorized access','Compressing files','Deleting sensitive data'],ans:1,cat:'Cryptography',exp:'Encryption converts readable data into ciphertext using an algorithm, readable only with the correct key.'},
+    {q:'What does "CIA Triad" stand for in cybersecurity?',opts:['Control, Integrity, Authentication','Confidentiality, Integrity, Availability','Cybersecurity, Investigation, Analysis','Code, Infrastructure, Access'],ans:1,cat:'Fundamentals',exp:'The CIA Triad (Confidentiality, Integrity, Availability) is the foundation of information security.'},
+    {q:'What is two-factor authentication (2FA)?',opts:['Using two passwords','A security method requiring two different forms of verification','Having two admin accounts','Using encryption twice'],ans:1,cat:'Authentication',exp:'2FA requires users to verify identity using two different factors, such as a password and OTP.'},
+    {q:'What is a VPN used for?',opts:['Faster internet speed','Creating an encrypted, private connection over a public network','Blocking all websites','Managing passwords'],ans:1,cat:'Network Security',exp:'A VPN (Virtual Private Network) encrypts your internet traffic and masks your IP address.'},
+    {q:'What is SQL injection?',opts:['A method to speed up database queries','An attack that inserts malicious SQL code into input fields to manipulate databases','A database backup method','A type of encryption'],ans:1,cat:'Web Security',exp:'SQL injection exploits insufficient input validation to inject malicious SQL commands.'},
+    {q:'What is the purpose of penetration testing?',opts:['Improving network speed','Simulating cyberattacks to identify security vulnerabilities before attackers do','Installing antivirus software','Creating backups'],ans:1,cat:'Ethical Hacking',exp:'Penetration testing simulates real-world attacks to discover and fix vulnerabilities proactively.'},
+    {q:'What is malware?',opts:['A marketing tool','Software designed to disrupt, damage, or gain unauthorized access to systems','A network cable type','A firewall type'],ans:1,cat:'Threats',exp:'Malware (malicious software) includes viruses, ransomware, trojans, and spyware.'},
+    {q:'What does HTTPS provide over HTTP?',opts:['Faster loading','SSL/TLS encryption for secure data transmission','Better SEO','Larger file support'],ans:1,cat:'Web Security',exp:'HTTPS uses SSL/TLS to encrypt data between browser and server, ensuring secure transmission.'},
+    {q:'What is a "zero-day" vulnerability?',opts:['A vulnerability discovered on day zero of a new OS','A flaw unknown to the software vendor with no patch available','A weak password','A type of DDoS attack'],ans:1,cat:'Vulnerabilities',exp:'A zero-day is an undisclosed vulnerability that vendors haven\'t patched, making it highly dangerous.'},
+    {q:'What is social engineering in cybersecurity?',opts:['Building secure software','Manipulating people psychologically to reveal confidential information or perform actions','Network mapping','Firewall configuration'],ans:1,cat:'Social Engineering',exp:'Social engineering exploits human psychology rather than technical vulnerabilities to breach security.'},
+    {q:'What does "DDoS" stand for?',opts:['Data Driven Object System','Distributed Denial of Service','Digital Defense Operating System','Dynamic Data Overflow Security'],ans:1,cat:'Attacks',exp:'DDoS (Distributed Denial of Service) floods a target with traffic from multiple sources to overwhelm it.'},
+    {q:'What is the purpose of a SIEM system?',opts:['Managing employee schedules','Security Information and Event Management — collecting and analyzing security data','Sending encrypted emails','Storing database backups'],ans:1,cat:'Tools',exp:'SIEM systems aggregate and analyze security events across an organization to detect threats.'},
+    {q:'What is "least privilege" in access control?',opts:['Giving every user admin access','Granting users only the minimum permissions necessary for their role','Using the weakest passwords','Disabling all firewalls'],ans:1,cat:'Access Control',exp:'Least privilege limits user access rights to only what\'s needed, reducing the attack surface.'},
+    {q:'What is ransomware?',opts:['Free software','Malware that encrypts victim\'s files and demands payment for decryption','A type of antivirus','A network protocol'],ans:1,cat:'Threats',exp:'Ransomware encrypts files and extorts victims for payment, often in cryptocurrency.'},
+    {q:'What is the purpose of a honeypot?',opts:['Attracting bees','A decoy system designed to lure and detect attackers','A type of encryption','A password vault'],ans:1,cat:'Defensive Security',exp:'A honeypot is a fake target deployed to attract attackers and study their techniques.'},
+    {q:'What standard governs information security management systems?',opts:['ISO 9001','ISO 27001','PCI DSS','HIPAA'],ans:1,cat:'Compliance',exp:'ISO/IEC 27001 is the international standard for Information Security Management Systems (ISMS).'},
+    {q:'What is a buffer overflow attack?',opts:['Overloading email servers','Writing more data to a buffer than it can hold, causing a program to crash or execute malicious code','Flooding a network with packets','Brute-forcing passwords'],ans:1,cat:'Attacks',exp:'Buffer overflow occurs when a program writes data beyond its allocated memory buffer, potentially hijacking execution.'},
+    {q:'What does the Nmap tool primarily do?',opts:['Encrypts network traffic','Scans networks to discover hosts, open ports, and services','Manages firewall rules','Creates VPN tunnels'],ans:1,cat:'Tools',exp:'Nmap (Network Mapper) is an open-source network scanning tool used for host discovery and security auditing.'}
+  ],
+  'Data Science & AI': [
+    {q:'What is machine learning?',opts:['Programming computers with explicit rules','A subset of AI where systems learn from data to improve performance','Building hardware','Writing scripts'],ans:1,cat:'Fundamentals',exp:'Machine learning enables systems to automatically learn and improve from experience without being explicitly programmed.'},
+    {q:'What is "overfitting" in ML?',opts:['A model that performs poorly on all data','A model that learns the training data too well, failing to generalize to new data','A dataset that is too large','A model with too few parameters'],ans:1,cat:'ML Concepts',exp:'Overfitting occurs when a model memorizes training data including noise, causing poor performance on new data.'},
+    {q:'Which Python library is most commonly used for data manipulation?',opts:['NumPy','Matplotlib','Pandas','Scikit-learn'],ans:2,cat:'Tools',exp:'Pandas is the primary Python library for data manipulation and analysis, built on top of NumPy.'},
+    {q:'What does "supervised learning" mean?',opts:['A teacher watching students code','Training a model on labeled data where input-output pairs are known','Training without any data','Learning from rewards'],ans:1,cat:'ML Types',exp:'Supervised learning trains models using labeled datasets with known input-output mappings.'},
+    {q:'What is a neural network inspired by?',opts:['Computer processors','The structure and function of biological neurons in the brain','Mathematical matrices only','Internet networks'],ans:1,cat:'Deep Learning',exp:'Artificial neural networks are loosely modeled on the interconnected neuron structure of the human brain.'},
+    {q:'What is the purpose of train/test split in ML?',opts:['Reducing dataset size','Evaluating model performance on unseen data to detect overfitting','Making the dataset smaller','Removing missing values'],ans:1,cat:'ML Process',exp:'Splitting data into training and testing sets allows objective evaluation of model generalization.'},
+    {q:'What does "NLP" stand for?',opts:['Neural Learning Protocol','Natural Language Processing','Network Layer Protocol','Numerical Learning Pattern'],ans:1,cat:'AI Fields',exp:'NLP (Natural Language Processing) is AI focused on enabling computers to understand and generate human language.'},
+    {q:'Which chart best visualizes the distribution of a continuous variable?',opts:['Pie chart','Bar chart','Histogram','Scatter plot'],ans:2,cat:'Data Visualization',exp:'Histograms display the frequency distribution of continuous numerical data.'},
+    {q:'What is a "feature" in machine learning?',opts:['A bug in the code','An individual measurable input variable used to train a model','A type of neural network','A Python library'],ans:1,cat:'ML Concepts',exp:'Features are the input variables (independent variables) used by a model to make predictions.'},
+    {q:'What is the purpose of normalization in data preprocessing?',opts:['Adding more data','Scaling features to a standard range to prevent any single feature from dominating','Removing columns','Making data larger'],ans:1,cat:'Data Preprocessing',exp:'Normalization scales features to a common range (e.g., 0-1), ensuring equal contribution to the model.'},
+    {q:'What is deep learning?',opts:['Learning complex topics','A subset of ML using multi-layered neural networks to learn representations from data','Teaching robots','Basic regression analysis'],ans:1,cat:'Deep Learning',exp:'Deep learning uses deep neural networks with many layers to learn hierarchical representations from large datasets.'},
+    {q:'What is a confusion matrix used for?',opts:['Organizing project tasks','Evaluating classification model performance by showing true vs predicted labels','Generating random data','Visualizing correlations'],ans:1,cat:'Model Evaluation',exp:'A confusion matrix shows the counts of true positives, false positives, true negatives, and false negatives.'},
+    {q:'What does "EDA" stand for in data science?',opts:['External Data Access','Exploratory Data Analysis','Extended Data Aggregation','Estimated Data Accuracy'],ans:1,cat:'Process',exp:'EDA (Exploratory Data Analysis) involves analyzing datasets to summarize characteristics and discover patterns.'},
+    {q:'What is the K-means algorithm used for?',opts:['Classification of labeled data','Clustering — grouping unlabeled data points into K groups','Regression predictions','Feature selection'],ans:1,cat:'Algorithms',exp:'K-means is an unsupervised clustering algorithm that partitions data into K groups based on similarity.'},
+    {q:'What is "bias" in an ML model?',opts:['Correct predictions','Systematic errors where the model makes incorrect assumptions about the data','Overfitting the test set','Using too many features'],ans:1,cat:'ML Concepts',exp:'Bias refers to errors from incorrect assumptions, causing the model to consistently miss the true relationship.'},
+    {q:'What Python library is used for machine learning?',opts:['Flask','Django','Scikit-learn','Requests'],ans:2,cat:'Tools',exp:'Scikit-learn provides efficient tools for classification, regression, clustering, and model evaluation in Python.'},
+    {q:'What is a decision tree?',opts:['A file system structure','A flowchart-like model that makes decisions based on feature values','A type of neural network','A data sorting algorithm'],ans:1,cat:'Algorithms',exp:'Decision trees split data into branches based on feature values, forming a tree-like model for decisions.'},
+    {q:'What is "precision" in model evaluation?',opts:['The percentage of all correct predictions','The proportion of true positives among all positive predictions','The total accuracy','The recall score'],ans:1,cat:'Model Evaluation',exp:'Precision = True Positives / (True Positives + False Positives) — how often positive predictions are correct.'},
+    {q:'What is transfer learning?',opts:['Moving files between computers','Reusing a pre-trained model as the starting point for a new task','Teaching students','Transferring data between databases'],ans:1,cat:'Deep Learning',exp:'Transfer learning leverages knowledge from a model trained on one task to accelerate training on a new task.'},
+    {q:'What is the primary purpose of matplotlib in Python?',opts:['Web development','Machine learning','Creating static, interactive, and animated data visualizations','Database management'],ans:2,cat:'Tools',exp:'Matplotlib is Python\'s core data visualization library for creating a wide range of charts and plots.'}
+  ],
+  'Mobile App Dev': [
+    {q:'What is Flutter developed by?',opts:['Apple','Microsoft','Google','Facebook'],ans:2,cat:'Fundamentals',exp:'Flutter is an open-source UI toolkit developed by Google for building cross-platform applications.'},
+    {q:'What programming language is primarily used with Flutter?',opts:['JavaScript','Swift','Kotlin','Dart'],ans:3,cat:'Flutter',exp:'Flutter uses the Dart programming language, also developed by Google.'},
+    {q:'What is React Native used for?',opts:['Web development only','Building native mobile apps using JavaScript and React','Creating desktop apps','Backend development'],ans:1,cat:'React Native',exp:'React Native allows building native iOS and Android apps using JavaScript and React.'},
+    {q:'What is the difference between a native app and a web app?',opts:['No difference','Native apps are built for specific platforms and use device hardware; web apps run in browsers','Web apps are faster','Native apps cost less'],ans:1,cat:'Fundamentals',exp:'Native apps are built for specific OS platforms and access hardware features, while web apps run in browsers.'},
+    {q:'What is an APK file?',opts:['An iOS application file','An Android Package Kit file used to distribute Android apps','A Flutter project file','A database file'],ans:1,cat:'Android',exp:'APK (Android Package Kit) is the file format used to distribute and install apps on Android devices.'},
+    {q:'What is Xcode used for?',opts:['Android development','Cross-platform development','iOS and macOS app development','Web development'],ans:2,cat:'iOS',exp:'Xcode is Apple\'s IDE for developing apps for iOS, macOS, watchOS, and tvOS.'},
+    {q:'What is a "widget" in Flutter?',opts:['A small web app','The basic building block of Flutter\'s UI — everything in Flutter is a widget','A JavaScript component','A database table'],ans:1,cat:'Flutter',exp:'In Flutter, widgets are the fundamental UI building blocks — even layout and state are widgets.'},
+    {q:'What does API stand for in mobile development?',opts:['Android Programming Interface','Application Performance Index','Application Programming Interface','App Protocol Integration'],ans:2,cat:'APIs',exp:'API (Application Programming Interface) defines how software components communicate.'},
+    {q:'What is state management in mobile development?',opts:['Managing phone storage','The process of managing data that can change and affect the UI over time','Battery optimization','App deployment'],ans:1,cat:'Architecture',exp:'State management handles how data flows and updates the UI in response to changes within an app.'},
+    {q:'What is the purpose of a mobile app\'s "sandbox"?',opts:['A testing environment only','An isolated environment restricting app access to protect system security','A UI design tool','A cloud storage solution'],ans:1,cat:'Security',exp:'The sandbox isolates each app\'s data and code, preventing apps from accessing each other\'s resources.'},
+    {q:'What is "AsyncStorage" in React Native?',opts:['A cloud database','A simple, asynchronous, persistent key-value storage for local data','A network request handler','A UI component'],ans:1,cat:'React Native',exp:'AsyncStorage provides simple, persistent key-value data storage that persists across app sessions.'},
+    {q:'What does "hot reload" in Flutter enable?',opts:['Faster device charging','Instantly seeing code changes reflected in the app without a full restart','Deploying to app stores','Loading remote data'],ans:1,cat:'Flutter',exp:'Hot reload injects updated code into the running app, reflecting changes almost instantly.'},
+    {q:'Which platform requires apps to be reviewed before appearing in the store?',opts:['Only Android','Only iOS','Both iOS (App Store) and Android (Play Store)','Neither platform'],ans:2,cat:'Distribution',exp:'Both the App Store and Google Play review apps for policy compliance before publishing.'},
+    {q:'What is "push notification"?',opts:['A UI button press effect','A message sent from a server to a user\'s device even when the app is closed','A type of API call','A database operation'],ans:1,cat:'Features',exp:'Push notifications are server-sent alerts delivered to devices regardless of whether the app is open.'},
+    {q:'What is the MVC pattern in mobile development?',opts:['Mobile Version Control','Model-View-Controller — separates app logic into three interconnected components','Minimum Viable Code','Multi-View Component'],ans:1,cat:'Architecture',exp:'MVC separates an application into Model (data), View (UI), and Controller (logic) components.'},
+    {q:'What is Gradle used for in Android development?',opts:['Designing app layouts','An automation build tool that manages dependencies and builds Android apps','A testing framework','A cloud platform'],ans:1,cat:'Android',exp:'Gradle is the build system for Android, managing dependencies, compilation, and APK generation.'},
+    {q:'What is "deep linking" in mobile apps?',opts:['Making apps load faster','URLs that open specific content or pages within a mobile app directly','Network optimization','Database indexing'],ans:1,cat:'Features',exp:'Deep links are URLs that navigate users to specific content inside an app, bypassing the home screen.'},
+    {q:'What does responsive layout mean in mobile design?',opts:['A layout that loads quickly','A layout that adapts to different screen sizes and orientations automatically','A layout with animations','A layout that uses APIs'],ans:1,cat:'Design',exp:'Responsive layouts adapt to varying screen sizes, pixel densities, and orientations for all devices.'},
+    {q:'What is the purpose of a "splash screen"?',opts:['Adding advertising','A branded loading screen shown while the app initializes','Error display','Login page'],ans:1,cat:'UI/UX',exp:'A splash screen is the branded introductory screen displayed while an app loads in the background.'},
+    {q:'Which tool is used to test mobile apps on a computer without a physical device?',opts:['Xcode and Android Studio emulators/simulators','Just a browser','A virtual machine only','Remote desktop'],ans:0,cat:'Testing',exp:'Xcode Simulator (iOS) and Android Studio Emulator let developers test apps on virtual devices on their computers.'}
+  ],
+  'Cloud Computing': [
+    {q:'What is cloud computing?',opts:['Storing files on your local computer','Delivering computing services over the internet on demand','A type of hardware','A programming language'],ans:1,cat:'Fundamentals',exp:'Cloud computing delivers on-demand computing resources (servers, storage, databases) over the internet.'},
+    {q:'What does "IaaS" stand for?',opts:['Internet as a Service','Infrastructure as a Service','Integration as a Service','Intelligence as a System'],ans:1,cat:'Service Models',exp:'IaaS (Infrastructure as a Service) provides virtualized computing infrastructure over the internet.'},
+    {q:'What is Amazon Web Services (AWS)?',opts:['A shipping service','Amazon\'s comprehensive cloud platform providing computing, storage, and other services','A web design tool','A social media platform'],ans:1,cat:'Providers',exp:'AWS is Amazon\'s cloud platform, offering 200+ services including compute, storage, and AI/ML.'},
+    {q:'What is a "virtual machine"?',opts:['A physical server','An emulation of a computer system running on a host machine\'s hardware','A mobile application','A cloud storage bucket'],ans:1,cat:'Virtualization',exp:'A virtual machine (VM) is a software-based emulation of a physical computer running an OS and applications.'},
+    {q:'What does "auto-scaling" mean in cloud computing?',opts:['Automatically upgrading software','Automatically adjusting compute resources up or down based on demand','Scheduling backups','Monitoring costs'],ans:1,cat:'Cloud Features',exp:'Auto-scaling automatically adds or removes compute capacity to maintain performance and control costs.'},
+    {q:'What is S3 in AWS?',opts:['A database service','Simple Storage Service — object storage for storing and retrieving data','A compute service','A network service'],ans:1,cat:'AWS Services',exp:'Amazon S3 (Simple Storage Service) is AWS\'s scalable object storage for any type of data.'},
+    {q:'What is the difference between public and private cloud?',opts:['No difference','Public cloud is shared infrastructure; private cloud is dedicated to one organization','Public is free; private costs money','Public is faster'],ans:1,cat:'Deployment Models',exp:'Public clouds are shared environments hosted by providers; private clouds are dedicated to a single organization.'},
+    {q:'What is containerization?',opts:['Shipping physical goods','Packaging an application and its dependencies into isolated containers for consistent deployment','A database technique','A billing model'],ans:1,cat:'Containers',exp:'Containerization packages apps with their dependencies into portable containers that run consistently across environments.'},
+    {q:'What is Kubernetes used for?',opts:['Building websites','Orchestrating and managing containerized applications at scale','Database replication','Cloud billing'],ans:1,cat:'Containers',exp:'Kubernetes automates deployment, scaling, and management of containerized applications.'},
+    {q:'What does "serverless" computing mean?',opts:['No internet required','Running code without managing servers — the cloud provider handles infrastructure','Free computing','Offline computing'],ans:1,cat:'Cloud Models',exp:'Serverless lets developers run code without provisioning servers; the provider manages all infrastructure.'},
+    {q:'What is a CDN (Content Delivery Network)?',opts:['A type of database','A geographically distributed network that delivers web content to users from nearby servers','A cloud storage service','A type of VPN'],ans:1,cat:'Networking',exp:'CDNs distribute content across global servers to reduce latency and deliver faster load times to users.'},
+    {q:'What is Azure?',opts:['An open-source Linux distro','Microsoft\'s cloud computing platform and services','A database management system','A programming language'],ans:1,cat:'Providers',exp:'Microsoft Azure is a cloud computing platform with 200+ services for compute, analytics, storage, and networking.'},
+    {q:'What is the purpose of load balancing in cloud architecture?',opts:['Reducing electricity costs','Distributing incoming traffic across multiple servers to ensure reliability and performance','Encrypting data','Backing up data'],ans:1,cat:'Architecture',exp:'Load balancers distribute traffic across multiple servers to prevent overload and ensure high availability.'},
+    {q:'What is "DevOps"?',opts:['A programming language','A set of practices combining software development and IT operations to shorten delivery cycles','A type of database','A cloud provider'],ans:1,cat:'DevOps',exp:'DevOps combines development and operations practices to deliver software faster and more reliably.'},
+    {q:'What is IAM in AWS?',opts:['Internet Access Manager','Identity and Access Management — controls access to AWS resources','Image Asset Manager','Infrastructure Automation Module'],ans:1,cat:'Security',exp:'AWS IAM lets you manage access to AWS resources by creating users, groups, and permission policies.'},
+    {q:'What does "high availability" mean in cloud computing?',opts:['Fast internet speed','Systems designed to remain operational with minimal downtime, even during failures','Large storage capacity','Low cost'],ans:1,cat:'Architecture',exp:'High availability ensures systems remain operational continuously by eliminating single points of failure.'},
+    {q:'What is a "region" in cloud terminology?',opts:['A user\'s location','A geographic area containing multiple data centers (availability zones) for a cloud provider','A type of storage','A service tier'],ans:1,cat:'Infrastructure',exp:'Cloud regions are physical geographic areas where providers host clusters of data centers.'},
+    {q:'What is Google Cloud Platform (GCP)?',opts:['Google\'s social media service','Google\'s cloud computing platform offering computing, storage, and AI services','Google\'s advertising platform','A search engine'],ans:1,cat:'Providers',exp:'GCP is Google\'s cloud platform, offering compute, storage, big data, ML, and networking services.'},
+    {q:'What does "SaaS" mean?',opts:['Software as a Server','Software as a Service — software delivered over the internet without local installation','Storage as a Service','Security as a System'],ans:1,cat:'Service Models',exp:'SaaS delivers software applications over the internet on a subscription basis without local installation.'},
+    {q:'What is the purpose of a cloud "snapshot"?',opts:['Taking a photo with your phone','A point-in-time copy of data or a VM used for backup and recovery','Monitoring server metrics','Scaling an application'],ans:1,cat:'Storage',exp:'Snapshots capture the state of a volume or VM at a specific point in time for backup and recovery purposes.'}
+  ]
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var courseName = '';
+var studentName = '';
+var questions = [];
+var answers = {};
+var currentQ = 0;
+var timerInterval = null;
+var timeLeft = 30 * 60;
+var examSubmitted = false;
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+window.addEventListener('load', function() {
+  var params = new URLSearchParams(window.location.search);
+  courseName = params.get('course') || 'Web Development';
+  studentName = params.get('student') || 'Student';
+
+  // Apply logo
+  var settings = JSON.parse(localStorage.getItem('nexxia_settings') || '{}');
+  if (settings.logoData) {
+    document.getElementById('navLogoIcon').innerHTML = '<img src="' + settings.logoData + '" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">';
+  }
+
+  var icons = {'Web Development':'🌐','Graphic Design':'🎨','Mobile App Dev':'📱','Cybersecurity':'🔐','Data Science & AI':'🤖','Cloud Computing':'☁️'};
+  var icon = icons[courseName] || '📝';
+
+  document.getElementById('introIcon').textContent = icon;
+  document.getElementById('introBadge').textContent = courseName + ' Exam';
+  document.getElementById('introTitle').textContent = courseName + ' — Final Exam';
+  document.getElementById('introSub').textContent = 'This exam covers all core topics from the ' + courseName + ' course. Answer 20 questions and score 60%+ to earn your official NEXXIA TECH certificate.';
+  document.title = 'NEXXIA TECH — ' + courseName + ' Exam';
+
+  // Build questions from bank or generic
+  var bank = QUESTION_BANK[courseName] || QUESTION_BANK['Web Development'];
+  questions = shuffleArray(bank).slice(0, 20);
+});
+
+function shuffleArray(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+// ── START ─────────────────────────────────────────────────────────────────────
+function startExam() {
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-exam').classList.add('active');
+  document.getElementById('timerWrap').style.display = 'flex';
+  buildNavigator();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(function() {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 300) document.getElementById('timerText').classList.add('warning');
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  var m = Math.floor(timeLeft / 60);
+  var s = timeLeft % 60;
+  document.getElementById('timerText').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+// ── RENDER QUESTION ───────────────────────────────────────────────────────────
+function renderQuestion(idx) {
+  currentQ = idx;
+  var q = questions[idx];
+  var total = questions.length;
+  var answered = Object.keys(answers).length;
+
+  document.getElementById('progressPill').textContent = 'Question ' + (idx + 1) + ' of ' + total;
+  document.getElementById('examProgressFill').style.width = ((idx + 1) / total * 100) + '%';
+  document.getElementById('btnPrev').disabled = idx === 0;
+
+  var isLast = idx === total - 1;
+  var nextBtn = document.getElementById('btnNext');
+  if (isLast) {
+    nextBtn.textContent = '✅ Submit Exam';
+    nextBtn.className = 'btn-nav btn-submit';
+    nextBtn.onclick = function() { confirmSubmit(); };
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.className = 'btn-nav btn-next';
+    nextBtn.onclick = function() { navigate(1); };
+  }
+
+  var opts = ['A','B','C','D'];
+  var selectedAns = answers[idx];
+  var hasAnswered = selectedAns !== undefined;
+
+  var html = '<div class="q-card">'
+    + '<div class="q-meta">'
+    + '<span class="q-num">Question ' + (idx + 1) + ' of ' + total + '</span>'
+    + '<span class="q-category">' + (q.cat || 'General') + '</span>'
+    + '</div>'
+    + '<div class="q-text">' + q.q + '</div>'
+    + '<div class="q-options">';
+
+  q.opts.forEach(function(opt, oi) {
+    var cls = 'q-option';
+    if (hasAnswered) {
+      if (oi === q.ans) cls += ' correct';
+      else if (oi === selectedAns && selectedAns !== q.ans) cls += ' wrong';
+    } else if (selectedAns === oi) {
+      cls += ' selected';
+    }
+    html += '<div class="' + cls + '" onclick="selectAnswer(' + idx + ',' + oi + ')">'
+      + '<div class="opt-bullet">' + opts[oi] + '</div>'
+      + '<span>' + opt + '</span>'
+      + '</div>';
+  });
+
+  html += '</div>';
+
+  if (hasAnswered && q.exp) {
+    var isRight = selectedAns === q.ans;
+    html += '<div class="q-feedback show ' + (isRight ? 'correct-fb' : 'wrong-fb') + '">'
+      + (isRight ? '✅ ' : '❌ ') + q.exp
+      + '</div>';
+  }
+
+  html += '</div>';
+  document.getElementById('questionCard').innerHTML = html;
+  updateNavigator();
+}
+
+function selectAnswer(qIdx, ansIdx) {
+  if (answers[qIdx] !== undefined) return; // lock after answering
+  answers[qIdx] = ansIdx;
+  renderQuestion(qIdx);
+}
+
+function navigate(dir) {
+  var next = currentQ + dir;
+  if (next >= 0 && next < questions.length) renderQuestion(next);
+}
+
+// ── NAVIGATOR ─────────────────────────────────────────────────────────────────
+function buildNavigator() {
+  var html = '';
+  for (var i = 0; i < questions.length; i++) {
+    html += '<div class="q-nav-dot" id="navdot-' + i + '" onclick="renderQuestion(' + i + ')">' + (i + 1) + '</div>';
+  }
+  document.getElementById('qNavigator').innerHTML = html;
+}
+
+function updateNavigator() {
+  for (var i = 0; i < questions.length; i++) {
+    var dot = document.getElementById('navdot-' + i);
+    if (!dot) continue;
+    dot.className = 'q-nav-dot';
+    if (i === currentQ) dot.classList.add('active-dot');
+    else if (answers[i] !== undefined) dot.classList.add('answered');
+  }
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────────────────
+function confirmSubmit() {
+  var answered = Object.keys(answers).length;
+  var unanswered = questions.length - answered;
+  if (unanswered > 0) {
+    if (!confirm('You have ' + unanswered + ' unanswered question(s). Submit anyway?')) return;
+  }
+  submitExam();
+}
+
+function submitExam() {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  clearInterval(timerInterval);
+
+  var correct = 0;
+  questions.forEach(function(q, i) {
+    if (answers[i] === q.ans) correct++;
+  });
+
+  var total = questions.length;
+  var score = Math.round((correct / total) * 100);
+  var passed = score >= 60;
+  var grade = score >= 90 ? 'DISTINCTION' : score >= 80 ? 'MERIT' : score >= 60 ? 'PASS' : 'FAIL';
+  var date = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
+
+  // Save result
+  var results = JSON.parse(localStorage.getItem('nexxia_exam_results') || '[]');
+  results.push({student:studentName, course:courseName, score:score, grade:grade, date:date, correct:correct, total:total});
+  localStorage.setItem('nexxia_exam_results', JSON.stringify(results));
+
+  // If passed, auto-issue certificate
+  if (passed) {
+    var certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+    var existing = certs.find(function(c){ return c.student === studentName && c.course === courseName; });
+    if (!existing || score > existing.score) {
+      var certID = 'NXTC-' + Date.now();
+      if (existing) {
+        existing.score = score; existing.grade = grade; existing.date = date;
+      } else {
+        certs.push({student:studentName, course:courseName, score:score, grade:grade, date:date, id:certID});
+      }
+      localStorage.setItem('nexxia_certificates', JSON.stringify(certs));
+    }
+  }
+
+  showResults(score, correct, total, grade, passed, date);
+}
+
+function showResults(score, correct, total, grade, passed, date) {
+  document.getElementById('screen-exam').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  document.getElementById('timerWrap').style.display = 'none';
+  document.getElementById('progressPill').textContent = 'Results';
+
+  var gradeColors = {DISTINCTION:'var(--accent-gold)',MERIT:'var(--blue-glow)',PASS:'var(--accent-green)',FAIL:'var(--accent-red)'};
+  var gradeIcons = {DISTINCTION:'🌟',MERIT:'⭐',PASS:'🏆',FAIL:'💪'};
+
+  document.getElementById('resultIcon').textContent = gradeIcons[grade];
+  document.getElementById('resultBadge').textContent = passed ? ('✅ ' + grade + ' — PASSED') : '❌ NOT PASSED';
+  document.getElementById('resultBadge').className = 'result-badge ' + (passed ? 'pass' : 'fail');
+  document.getElementById('resultTitle').textContent = passed ? (grade === 'DISTINCTION' ? 'Outstanding Achievement!' : grade === 'MERIT' ? 'Excellent Work!' : 'Congratulations, You Passed!') : 'Keep Going — You Can Do It!';
+  document.getElementById('resultSub').textContent = passed
+    ? 'You scored ' + score + '% and earned the grade ' + grade + '. Your certificate has been issued!'
+    : 'You scored ' + score + '%. You need 60% to pass. Study the review below and retake the exam!';
+
+  document.getElementById('rStatCorrect').textContent = correct;
+  document.getElementById('rStatWrong').textContent = total - correct;
+  document.getElementById('rStatGrade').textContent = grade;
+  document.getElementById('rStatGrade').style.color = gradeColors[grade] || 'var(--white)';
+
+  // Score ring animation
+  var circumference = 414.69;
+  var fill = document.getElementById('scoreRingFill');
+  var ringNum = document.getElementById('scoreRingNum');
+  var ringColor = passed ? (grade === 'DISTINCTION' ? '#f0a500' : grade === 'MERIT' ? '#5cc8ff' : '#00d46a') : '#ff4d6d';
+  fill.style.stroke = ringColor;
+  ringNum.style.color = ringColor;
+
+  setTimeout(function() {
+    fill.style.strokeDashoffset = circumference - (score / 100) * circumference;
+    var count = 0;
+    var interval = setInterval(function() {
+      count = Math.min(count + 2, score);
+      ringNum.textContent = count + '%';
+      if (count >= score) clearInterval(interval);
+    }, 20);
+  }, 300);
+
+  // Result buttons
+  var certUrl = 'certificate.html?course=' + encodeURIComponent(courseName) + '&student=' + encodeURIComponent(studentName) + '&score=' + score + '&date=' + encodeURIComponent(date);
+  var btnsHtml = '';
+  if (passed) {
+    btnsHtml += '<a href="' + certUrl + '" class="r-btn r-btn-primary">🏆 View My Certificate</a>';
+  }
+  btnsHtml += '<button class="r-btn r-btn-retry" onclick="retakeExam()">🔄 ' + (passed ? 'Retake to Improve' : 'Retake Exam') + '</button>';
+  btnsHtml += '<a href="student.html" class="r-btn r-btn-portal">🎓 Back to Portal</a>';
+  document.getElementById('resultBtns').innerHTML = btnsHtml;
+
+  // Review
+  var reviewHtml = '';
+  questions.forEach(function(q, i) {
+    var userAns = answers[i];
+    var isCorrect = userAns === q.ans;
+    reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct-r' : 'wrong-r') + '">'
+      + '<div class="review-q-text">' + (i + 1) + '. ' + q.q + '</div>'
+      + '<div class="review-answer-row"><span class="review-label">Your answer:</span><span class="' + (isCorrect ? 'review-val-correct' : 'review-val-wrong') + '">' + (userAns !== undefined ? q.opts[userAns] : 'Not answered') + '</span></div>'
+      + (!isCorrect ? '<div class="review-answer-row"><span class="review-label">Correct:</span><span class="review-val-correct">' + q.opts[q.ans] + '</span></div>' : '')
+      + (q.exp ? '<div style="margin-top:6px;font-size:12px;color:var(--text-muted);">💡 ' + q.exp + '</div>' : '')
+      + '</div>';
+  });
+  document.getElementById('reviewList').innerHTML = reviewHtml;
+}
+
+function retakeExam() {
+  answers = {};
+  currentQ = 0;
+  examSubmitted = false;
+  timeLeft = 30 * 60;
+  var bank = QUESTION_BANK[courseName] || QUESTION_BANK['Web Development'];
+  questions = shuffleArray(bank).slice(0, 20);
+  document.getElementById('screen-results').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+  document.getElementById('timerWrap').style.display = 'none';
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');}, 3000);
+}
+</script>
+</body>
+</html>

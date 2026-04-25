@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXXIA TECH — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#020b18;--blue-dark:#071a2f;--blue-mid:#0a2a4a;
+  --blue-core:#0e4d8a;--blue-bright:#1a7fd4;--blue-electric:#2ba3f5;
+  --blue-glow:#5cc8ff;--blue-ice:#a8deff;--accent-cyan:#00d4ff;
+  --accent-gold:#f0a500;--accent-green:#00d46a;--accent-red:#ff4d6d;
+  --white:#fff;--text-muted:#7fa8c9;
+  --glass:rgba(10,42,74,0.6);--glass-border:rgba(43,163,245,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-deep);color:var(--white);min-height:100vh;display:flex;}
+
+/* ── LOGIN ── */
+#loginScreen{position:fixed;inset:0;background:var(--blue-deep);z-index:1000;display:flex;align-items:center;justify-content:center;}
+.login-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:48px;width:100%;max-width:400px;backdrop-filter:blur(20px);}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-logo-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin:0 auto 14px;overflow:hidden;}
+.login-logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.login-logo h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.login-logo p{color:var(--text-muted);font-size:13px;margin-top:4px;}
+.lf-group{margin-bottom:18px;}
+.lf-group label{display:block;font-size:12px;font-weight:600;color:var(--blue-ice);margin-bottom:7px;letter-spacing:0.5px;}
+.lf-group input{width:100%;padding:13px 16px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.lf-group input:focus{border-color:var(--blue-electric);}
+.btn-login{width:100%;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all 0.2s;}
+.btn-login:hover{opacity:0.9;transform:translateY(-1px);}
+.login-back{text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);}
+.login-back a{color:var(--accent-cyan);text-decoration:none;}
+.login-error{color:var(--accent-red);font-size:13px;text-align:center;margin-bottom:12px;display:none;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:260px;min-height:100vh;background:rgba(7,26,47,0.98);border-right:1px solid var(--glass-border);display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:10;transition:transform 0.3s;overflow-y:auto;}
+.sidebar-logo{padding:22px;border-bottom:1px solid var(--glass-border);}
+.sidebar-logo-row{display:flex;align-items:center;gap:10px;}
+.sidebar-logo-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;flex-shrink:0;overflow:hidden;}
+.sidebar-logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:8px;}
+.sidebar-brand{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:1px;}
+.sidebar-brand span{color:var(--accent-cyan);}
+.sidebar-brand small{display:block;font-size:10px;color:var(--text-muted);font-weight:400;letter-spacing:1.5px;margin-top:2px;}
+.sidebar-nav{flex:1;padding:10px 0;}
+.nav-group-title{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding:12px 22px 6px;}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:11px 22px;text-decoration:none;color:var(--text-muted);font-size:13.5px;font-weight:500;transition:all 0.2s;cursor:pointer;border-left:3px solid transparent;border:none;background:none;width:100%;text-align:left;}
+.sidebar-link:hover,.sidebar-link.active{color:var(--white);background:rgba(43,163,245,0.1);border-left-color:var(--accent-cyan);}
+.sidebar-icon{font-size:16px;flex-shrink:0;}
+.sidebar-badge{margin-left:auto;background:var(--accent-red);color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:2px 7px;min-width:18px;text-align:center;}
+.sidebar-footer{padding:18px 22px;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:6px;}
+.sidebar-footer-link{display:flex;align-items:center;gap:8px;color:var(--text-muted);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px;transition:all 0.2s;cursor:pointer;background:none;border:none;width:100%;text-align:left;}
+.sidebar-footer-link:hover{color:var(--white);background:rgba(255,255,255,0.05);}
+
+/* ── MAIN ── */
+.main{margin-left:260px;flex:1;min-height:100vh;}
+.topbar{position:sticky;top:0;z-index:5;padding:14px 28px;background:rgba(7,26,47,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.admin-badge{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:100px;font-size:12px;font-weight:500;}
+.admin-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.topbar-btn{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-view-site{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;}
+.btn-portal{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:var(--accent-cyan);}
+
+/* ── PAGES ── */
+.page{display:none;padding:28px;}
+.page.active{display:block;}
+.page-header{margin-bottom:26px;}
+.page-header h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:5px;}
+.page-header p{color:var(--text-muted);font-size:13px;}
+
+/* ── STAT CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px;}
+.stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:20px;transition:all 0.3s;}
+.stat-card:hover{border-color:rgba(43,163,245,0.4);}
+.stat-card-icon{font-size:24px;margin-bottom:10px;}
+.stat-card-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:4px;}
+.stat-card-label{font-size:12px;color:var(--text-muted);}
+.stat-card-change{font-size:11px;color:var(--accent-green);margin-top:4px;}
+
+/* ── PANELS ── */
+.panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:24px;margin-bottom:20px;}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.panel-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--blue-ice);margin-bottom:7px;letter-spacing:0.7px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;transition:border-color 0.2s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-electric);}
+.form-group select option{background:var(--blue-dark);}
+.form-group textarea{resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.form-hint{font-size:11px;color:var(--text-muted);margin-top:4px;}
+
+/* ── BUTTONS ── */
+.btn{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-primary{background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));color:#fff;}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-danger{background:rgba(255,77,109,0.15);border:1px solid rgba(255,77,109,0.3);color:#ff4d6d;}
+.btn-danger:hover{background:rgba(255,77,109,0.25);}
+.btn-success{background:rgba(0,212,106,0.15);border:1px solid rgba(0,212,106,0.3);color:var(--accent-green);}
+.btn-success:hover{background:rgba(0,212,106,0.25);}
+.btn-gold{background:rgba(240,165,0,0.15);border:1px solid rgba(240,165,0,0.3);color:var(--accent-gold);}
+.btn-gold:hover{background:rgba(240,165,0,0.25);}
+.btn-ghost{background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--white);}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);}
+.btn-sm{padding:6px 14px;font-size:11px;}
+
+/* ── UPLOAD ── */
+.upload-zone{border:2px dashed var(--glass-border);border-radius:14px;padding:36px 24px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(255,255,255,0.01);}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--blue-electric);background:rgba(43,163,245,0.05);}
+.upload-zone input[type=file]{display:none;}
+.upload-icon{font-size:40px;margin-bottom:12px;}
+.upload-zone h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+.upload-zone p{color:var(--text-muted);font-size:12px;}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--glass-border);}
+.data-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle;}
+.data-table tr:hover td{background:rgba(255,255,255,0.02);}
+.data-table tr:last-child td{border-bottom:none;}
+.table-wrap{overflow-x:auto;}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:0.3px;}
+.badge-success{background:rgba(0,212,106,0.15);color:var(--accent-green);border:1px solid rgba(0,212,106,0.3);}
+.badge-pending{background:rgba(240,165,0,0.15);color:var(--accent-gold);border:1px solid rgba(240,165,0,0.3);}
+.badge-info{background:rgba(0,212,255,0.1);color:var(--accent-cyan);border:1px solid rgba(0,212,255,0.2);}
+.badge-red{background:rgba(255,77,109,0.15);color:var(--accent-red);border:1px solid rgba(255,77,109,0.3);}
+
+/* ── ACTIVITY ── */
+.activity-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.activity-item:last-child{border-bottom:none;}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.activity-text{flex:1;font-size:13px;}
+.activity-time{font-size:11px;color:var(--text-muted);}
+
+/* ── LOGO PREVIEW ── */
+.logo-preview{width:80px;height:80px;border-radius:14px;background:var(--blue-mid);border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;margin-bottom:12px;}
+.logo-preview img{width:100%;height:100%;object-fit:cover;}
+
+/* ── LIVE TAG ── */
+.live-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-green);background:rgba(0,212,106,0.1);border:1px solid rgba(0,212,106,0.2);border-radius:100px;padding:3px 8px;}
+.live-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-green);animation:blink 2s infinite;}
+
+/* ── MESSAGES ── */
+.msg-item{background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:10px;padding:14px 16px;margin-bottom:10px;transition:all 0.2s;}
+.msg-item.unread{border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.03);}
+.msg-item:hover{border-color:rgba(43,163,245,0.4);}
+.msg-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.msg-name{font-weight:700;font-size:14px;}
+.msg-date{font-size:11px;color:var(--text-muted);}
+.msg-email{font-size:12px;color:var(--text-muted);margin-bottom:6px;}
+.msg-body{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6;}
+
+/* ── CERTIFICATE PREVIEW ── */
+.cert-mini-preview{background:linear-gradient(145deg,#0c1830,#081525);border:2px solid rgba(240,165,0,0.5);border-radius:14px;padding:28px;text-align:center;position:relative;overflow:hidden;}
+.cert-mini-preview::before{content:'NEXXIA TECH';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:60px;font-weight:800;opacity:0.03;color:#fff;pointer-events:none;}
+
+/* ── GALLERY ADMIN ── */
+.admin-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px;}
+.admin-gallery-item{position:relative;aspect-ratio:4/3;border-radius:8px;background:var(--blue-mid);overflow:hidden;border:1px solid var(--glass-border);}
+.admin-gallery-item img{width:100%;height:100%;object-fit:cover;}
+.admin-gallery-remove{position:absolute;top:4px;right:4px;background:rgba(255,77,109,0.9);border:none;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--blue-core),var(--blue-bright));color:#fff;padding:12px 22px;border-radius:12px;font-size:13px;font-weight:500;z-index:9999;transition:all 0.3s;box-shadow:0 8px 28px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;min-width:200px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .panel-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .form-row,.form-row-3{grid-template-columns:1fr;}
+  .page{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon" id="loginLogoIcon">🛡️</div>
+      <h2>Admin Panel</h2>
+      <p>NEXXIA TECH — Secure Access</p>
+    </div>
+    <p class="login-error" id="loginError">❌ Incorrect username or password</p>
+    <div class="lf-group"><label>Username</label><input type="text" id="loginUser" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="lf-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn-login" onclick="doLogin()">🔐 Login to Admin</button>
+    <div class="login-back"><a href="index.html">← Back to Website</a></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-row">
+      <div class="sidebar-logo-icon" id="sideLogoIcon">NX</div>
+      <div>
+        <div class="sidebar-brand">NEXXIA<span> TECH</span><small>ADMIN PANEL</small></div>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-title">Overview</div>
+    <button class="sidebar-link active" onclick="showPage('dashboard',this)"><span class="sidebar-icon">📊</span>Dashboard</button>
+    <div class="nav-group-title">Students</div>
+    <button class="sidebar-link" onclick="showPage('enrollments',this)"><span class="sidebar-icon">📝</span>Enrollments <span class="sidebar-badge" id="pendingBadge">0</span></button>
+    <button class="sidebar-link" onclick="showPage('students',this)"><span class="sidebar-icon">🎓</span>Students</button>
+    <button class="sidebar-link" onclick="showPage('certificates',this)"><span class="sidebar-icon">🏆</span>Certificates</button>
+    <div class="nav-group-title">Content</div>
+    <button class="sidebar-link" onclick="showPage('site',this)"><span class="sidebar-icon">🌐</span>Site Content</button>
+    <button class="sidebar-link" onclick="showPage('courses',this)"><span class="sidebar-icon">📚</span>Courses</button>
+    <button class="sidebar-link" onclick="showPage('media',this)"><span class="sidebar-icon">🖼️</span>Media & Gallery</button>
+    <button class="sidebar-link" onclick="showPage('faq',this)"><span class="sidebar-icon">❓</span>FAQ & Testimonials</button>
+    <div class="nav-group-title">Operations</div>
+    <button class="sidebar-link" onclick="showPage('payments',this)"><span class="sidebar-icon">💳</span>Payment Settings</button>
+    <button class="sidebar-link" onclick="showPage('messages',this)"><span class="sidebar-icon">💬</span>Messages <span class="sidebar-badge" id="msgBadge">0</span></button>
+    <button class="sidebar-link" onclick="showPage('branding',this)"><span class="sidebar-icon">🎨</span>Logo & Branding</button>
+    <button class="sidebar-link" onclick="showPage('settings',this)"><span class="sidebar-icon">⚙️</span>Settings</button>
+  </nav>
+  <div class="sidebar-footer">
+    <a class="sidebar-footer-link" href="index.html" target="_blank">🌐 View Website</a>
+    <a class="sidebar-footer-link" href="student.html" target="_blank">🎓 Student Portal</a>
+    <button class="sidebar-footer-link" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title" id="pageTitle">Dashboard</span>
+      <span class="live-tag">LIVE</span>
+    </div>
+    <div class="topbar-right">
+      <div class="admin-badge"><div class="admin-dot"></div>Admin</div>
+      <a href="index.html" target="_blank" class="topbar-btn btn-view-site">🌐 View Site</a>
+      <a href="student.html" target="_blank" class="topbar-btn btn-portal">🎓 Portal</a>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header"><h2>📊 Dashboard</h2><p>Real-time overview of NEXXIA TECH</p></div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-card-icon">📝</div><div class="stat-card-num" id="statEnroll">0</div><div class="stat-card-label">Total Enrollments</div><div class="stat-card-change" id="statPending">0 pending</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🎓</div><div class="stat-card-num" id="statStudentCount">0</div><div class="stat-card-label">Active Students</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🏆</div><div class="stat-card-num" id="statCertCount">0</div><div class="stat-card-label">Certificates Issued</div></div>
+      <div class="stat-card"><div class="stat-card-icon">💬</div><div class="stat-card-num" id="statMsgCount">0</div><div class="stat-card-label">Unread Messages</div></div>
+    </div>
+    <div class="panel-grid">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Recent Enrollments</div></div>
+        <div id="recentEnrollList"><p style="color:var(--text-muted);font-size:13px;">No enrollments yet.</p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Quick Actions</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-primary" style="justify-content:center;" onclick="showPage('enrollments',null)">📝 Review Enrollments</button>
+          <button class="btn btn-gold" style="justify-content:center;" onclick="showPage('site',null)">🌐 Edit Site Content</button>
+          <button class="btn btn-success" style="justify-content:center;" onclick="showPage('courses',null)">📚 Manage Courses</button>
+          <button class="btn btn-ghost" style="justify-content:center;" onclick="showPage('messages',null)">💬 Read Messages</button>
+        </div>
+      </div>
+    </div>
+    <!-- Certificate mini-preview -->
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Certificate Preview <span class="live-tag" style="margin-left:8px;">Updates Live</span></div></div>
+      <div class="cert-mini-preview" id="certPreview">
+        <div id="cpLogoRow" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--blue-bright),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;" id="cpLogoIcon">NX</div>
+          <span style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;letter-spacing:3px;" id="cpOrgName">NEXXIA<span style="color:var(--accent-cyan);"> TECH</span></span>
+        </div>
+        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">This is to certify that</div>
+        <div style="font-family:Syne,sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;" id="cpSampleName">Student Full Name</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">has successfully completed</div>
+        <div style="font-family:Syne,sans-serif;font-size:16px;font-weight:800;color:var(--accent-cyan);" id="cpCourseName">Course Name</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--text-muted);">Signed by: <strong id="cpSigner" style="color:var(--white);">—</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ENROLLMENTS ══ -->
+  <div class="page" id="page-enrollments">
+    <div class="page-header">
+      <h2>📝 Enrollments</h2>
+      <p>Review and verify student payment submissions. Verified students get portal access immediately.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">All Submissions</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-success btn-sm" onclick="autoVerifyAll()">⚡ Auto-Verify Valid Tx</button>
+          <button class="btn btn-danger btn-sm" onclick="clearEnrollments()">🗑 Clear All</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="enrollmentTable"><p style="color:var(--text-muted);font-size:13px;">No enrollments yet.</p></div>
+    </div>
+  </div>
+
+  <!-- ══ STUDENTS ══ -->
+  <div class="page" id="page-students">
+    <div class="page-header"><h2>🎓 Students</h2><p>Active student accounts with portal access.</p></div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">All Students</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="showPage('enrollments',null)">+ Add via Enrollment</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="studentsTable"><p style="color:var(--text-muted);font-size:13px;">No verified students yet.</p></div>
+    </div>
+  </div>
+
+  <!-- ══ CERTIFICATES ══ -->
+  <div class="page" id="page-certificates">
+    <div class="page-header"><h2>🏆 Certificates</h2><p>All issued certificates. Admin can also issue certificates manually.</p></div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Issue Certificate Manually</div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Student Name</label><input type="text" id="mcStudent" placeholder="Full Name"></div>
+        <div class="form-group"><label>Course</label><select id="mcCourse">
+          <option>Web Development</option><option>Graphic Design</option><option>Mobile App Dev</option>
+          <option>Cybersecurity</option><option>Data Science & AI</option><option>Cloud Computing</option>
+        </select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Score (%)</label><input type="number" id="mcScore" placeholder="85" min="0" max="100"></div>
+        <div class="form-group"><label>Date Issued</label><input type="date" id="mcDate"></div>
+      </div>
+      <button class="btn btn-primary" onclick="issueCertManual()">🏆 Issue Certificate</button>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">All Issued Certificates</div></div>
+      <div class="table-wrap" id="certsTable"><p style="color:var(--text-muted);font-size:13px;">No certificates yet.</p></div>
+    </div>
+  </div>
+
+  <!-- ══ SITE CONTENT ══ -->
+  <div class="page" id="page-site">
+    <div class="page-header"><h2>🌐 Site Content <span class="live-tag">Live Updates</span></h2><p>All changes save instantly and reflect on the public website.</p></div>
+    
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Announcement Banner</div></div>
+      <div class="form-group"><label>Banner Text (leave blank to hide)</label><input type="text" id="sAnn" placeholder="e.g. 🎉 New cohort starting March 1 — Limited seats!"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSiteField('announcement','sAnn','Banner')">💾 Save Banner</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Hero Section</div></div>
+      <div class="form-group"><label>Hero Tagline Badge</label><input type="text" id="sHeroBadge" placeholder="🚀 AFRICA'S PREMIER TECH TRAINING HUB"></div>
+      <div class="form-group"><label>Hero Subtitle</label><textarea id="sHeroSub" rows="2" placeholder="Industry-certified training..."></textarea></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Students Trained</label><input type="text" id="sStatS" placeholder="2400+"></div>
+        <div class="form-group"><label>Success Rate %</label><input type="text" id="sStatR" placeholder="94"></div>
+        <div class="form-group"><label>Years Experience</label><input type="text" id="sStatY" placeholder="5+"></div>
+      </div>
+      <div class="form-group"><label>Footer Tagline</label><input type="text" id="sTagline" placeholder="Shaping Africa's digital future..."></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSiteContent()">💾 Save Hero Content</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Team / Founders</div></div>
+      <div class="panel-grid">
+        <div>
+          <div class="form-group"><label>Founder Name</label><input type="text" id="sFounderName" placeholder="Emmanuel Fotso"></div>
+          <div class="form-group"><label>Founder Bio</label><textarea id="sFounderBio" rows="2"></textarea></div>
+          <div class="upload-zone" style="padding:20px;" onclick="document.getElementById('founderPhotoInput').click()">
+            <input type="file" id="founderPhotoInput" accept="image/*" onchange="uploadPhoto(this,'founderPhoto','founderPhotoPreview')">
+            <div id="founderPhotoPreview" style="font-size:28px;margin-bottom:6px;">📷</div>
+            <p style="font-size:12px;color:var(--text-muted);">Upload Founder Photo</p>
+          </div>
+        </div>
+        <div>
+          <div class="form-group"><label>Co-Founder Name</label><input type="text" id="sCoName" placeholder="Sandrine Nkou"></div>
+          <div class="form-group"><label>Co-Founder Role</label><input type="text" id="sCoRole" placeholder="Co-Founder & CTO"></div>
+          <div class="form-group"><label>Co-Founder Bio</label><textarea id="sCoBio" rows="2"></textarea></div>
+          <div class="upload-zone" style="padding:20px;" onclick="document.getElementById('coPhotoInput').click()">
+            <input type="file" id="coPhotoInput" accept="image/*" onchange="uploadPhoto(this,'cofounderPhoto','coPhotoPreview')">
+            <div id="coPhotoPreview" style="font-size:28px;margin-bottom:6px;">📷</div>
+            <p style="font-size:12px;color:var(--text-muted);">Upload Co-Founder Photo</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="saveTeam()">💾 Save Team Info</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Contact Information</div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="text" id="cPhone" placeholder="+237 6XX XXX XXX"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="cEmail" placeholder="info@nexxiatech.cm"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Physical Address</label><input type="text" id="cAddress" placeholder="Douala, Cameroon"></div>
+        <div class="form-group"><label>Business Hours</label><input type="text" id="cHours" placeholder="Mon – Sat, 8am – 6pm"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Facebook URL</label><input type="text" id="cFacebook" placeholder="https://facebook.com/..."></div>
+        <div class="form-group"><label>WhatsApp Number (for chat button)</label><input type="text" id="cWhatsapp" placeholder="+237 6XX XXX XXX"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="saveContact()">💾 Save Contact Info</button>
+    </div>
+  </div>
+
+  <!-- ══ COURSES ══ -->
+  <div class="page" id="page-courses">
+    <div class="page-header"><h2>📚 Courses</h2><p>Add custom courses. They appear on the homepage and student portal instantly.</p></div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Add New Course</div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Course Title *</label><input type="text" id="ctTitle" placeholder="e.g. Digital Marketing"></div>
+        <div class="form-group"><label>Icon (emoji)</label><input type="text" id="ctIcon" placeholder="📊"></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea id="ctDesc" rows="2" placeholder="Short course description..."></textarea></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Duration</label><input type="text" id="ctDuration" placeholder="8 Weeks"></div>
+        <div class="form-group"><label>Price (XAF)</label><input type="number" id="ctPrice" placeholder="60000"></div>
+        <div class="form-group"><label>Badge Label</label><input type="text" id="ctBadge" placeholder="New"></div>
+      </div>
+      <button class="btn btn-primary" onclick="addCourse()">+ Add Course to Site</button>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Custom Courses</div></div>
+      <div id="customCoursesList"><p style="color:var(--text-muted);font-size:13px;">No custom courses added yet. Default courses are always shown.</p></div>
+    </div>
+  </div>
+
+  <!-- ══ MEDIA ══ -->
+  <div class="page" id="page-media">
+    <div class="page-header"><h2>🖼️ Media & Gallery</h2><p>Upload photos, videos and documents. They appear in the Media section of the website.</p></div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Photo Gallery</div></div>
+      <div class="upload-zone" id="photoZone" onclick="document.getElementById('photoInput').click()">
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="handleMediaUpload(this,'photo')">
+        <div class="upload-icon">📸</div>
+        <h4>Upload Photos</h4>
+        <p>Click or drag & drop. Multiple files supported.</p>
+      </div>
+      <div class="admin-gallery" id="adminPhotoGallery"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Add Video Link</div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Video Title</label><input type="text" id="vTitle" placeholder="e.g. Graduation Ceremony"></div>
+        <div class="form-group"><label>Duration</label><input type="text" id="vDur" placeholder="5:32"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="addVideo()">+ Add Video</button>
+      <div id="videoList" style="margin-top:16px;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Upload Documents / Resources</div></div>
+      <div class="upload-zone" onclick="document.getElementById('docInput').click()">
+        <input type="file" id="docInput" accept=".pdf,.doc,.docx" multiple onchange="handleDocUpload(this)">
+        <div class="upload-icon">📁</div>
+        <h4>Upload Documents</h4>
+        <p>PDF, DOC, DOCX supported</p>
+      </div>
+      <div id="docList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ══ FAQ & TESTIMONIALS ══ -->
+  <div class="page" id="page-faq">
+    <div class="page-header"><h2>❓ FAQ & Testimonials</h2><p>Add FAQ entries and testimonials that appear on the public website.</p></div>
+    <div class="panel-grid">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Add FAQ Entry</div></div>
+        <div class="form-group"><label>Question</label><input type="text" id="faqQ" placeholder="How long before I receive credentials?"></div>
+        <div class="form-group"><label>Answer</label><textarea id="faqA" rows="3" placeholder="After payment verification..."></textarea></div>
+        <button class="btn btn-primary btn-sm" onclick="addFaq()">+ Add FAQ</button>
+        <div id="faqAdminList" style="margin-top:16px;"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Add Testimonial</div></div>
+        <div class="form-group"><label>Student Name</label><input type="text" id="tName" placeholder="Amara Mbeki"></div>
+        <div class="form-group"><label>Course & Year</label><input type="text" id="tCourse" placeholder="Web Development · 2024"></div>
+        <div class="form-group"><label>Testimonial Text</label><textarea id="tText" rows="3" placeholder="NEXXIA TECH completely changed my life..."></textarea></div>
+        <button class="btn btn-primary btn-sm" onclick="addTestimonial()">+ Add Testimonial</button>
+        <div id="testiAdminList" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAYMENTS ══ -->
+  <div class="page" id="page-payments">
+    <div class="page-header"><h2>💳 Payment Settings</h2><p>MoMo numbers update live on the website and enrollment form.</p></div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Payment Numbers</div></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>MTN MoMo Number</label>
+          <input type="text" id="pMTN" placeholder="+237 677 XXX XXX" oninput="document.getElementById('momoPreview').textContent=this.value||'+237 6XX XXX XXX'">
+          <div class="form-hint">📱 Preview: <strong id="momoPreview">+237 6XX XXX XXX</strong></div>
+        </div>
+        <div class="form-group">
+          <label>Orange Money Number</label>
+          <input type="text" id="pOrange" placeholder="+237 655 XXX XXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Account Holder Name</label><input type="text" id="pName" placeholder="NEXXIA TECH"></div>
+      </div>
+      <div class="form-group">
+        <label>Payment Instructions (HTML allowed)</label>
+        <textarea id="pInstructions" rows="4" placeholder="1. Transfer the course fee to the number above&#10;2. Copy your Transaction ID..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="savePayments()">💾 Save Payment Settings</button>
+    </div>
+  </div>
+
+  <!-- ══ MESSAGES ══ -->
+  <div class="page" id="page-messages">
+    <div class="page-header"><h2>💬 Messages</h2><p>Messages sent from the website contact form.</p></div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Inbox</div>
+        <button class="btn btn-ghost btn-sm" onclick="clearMessages()">🗑 Clear All</button>
+      </div>
+      <div id="messagesList"><p style="color:var(--text-muted);font-size:13px;">No messages yet.</p></div>
+    </div>
+  </div>
+
+  <!-- ══ BRANDING ══ -->
+  <div class="page" id="page-branding">
+    <div class="page-header"><h2>🎨 Logo & Branding</h2><p>Upload a logo once — it updates everywhere: nav, footer, certificates, admin sidebar.</p></div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Company Logo <span class="live-tag">Reflects Everywhere</span></div></div>
+      <div class="logo-preview" id="logoPreview">NX</div>
+      <div class="upload-zone" onclick="document.getElementById('logoInput').click()">
+        <input type="file" id="logoInput" accept="image/*" onchange="uploadLogo(this)">
+        <div class="upload-icon">🎨</div>
+        <h4>Upload Logo</h4>
+        <p>PNG, JPG, SVG — Recommended: 200×200px square</p>
+      </div>
+      <p class="form-hint" style="margin-top:12px;">The logo will appear in the navigation bar, footer, certificates, and this admin sidebar instantly.</p>
+      <button class="btn btn-danger btn-sm" style="margin-top:12px;" onclick="removeLogo()">🗑 Remove Logo (use text)</button>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Certificate Signature</div></div>
+      <div class="form-group"><label>Co-Founder Signature Name (appears on all certificates)</label><input type="text" id="bCoSig" placeholder="Sandrine Nkou"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSignature()">💾 Save Signature Name</button>
+    </div>
+  </div>
+
+  <!-- ══ SETTINGS ══ -->
+  <div class="page" id="page-settings">
+    <div class="page-header"><h2>⚙️ Settings</h2><p>Admin account and system configuration.</p></div>
+    <div class="panel-grid">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Change Password</div></div>
+        <div class="form-group"><label>Current Password</label><input type="password" id="sCurrPass" placeholder="••••••••"></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="sNewPass" placeholder="Min 8 characters"></div>
+        <div class="form-group"><label>Confirm New Password</label><input type="password" id="sConfPass" placeholder="Repeat new password"></div>
+        <button class="btn btn-primary" onclick="changePassword()">🔐 Update Password</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Data Management</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-ghost" onclick="exportData()">⬇️ Export All Data (JSON)</button>
+          <button class="btn btn-danger" onclick="resetSettings()">🗑 Reset Site Settings</button>
+          <button class="btn btn-danger" onclick="clearAllStudents()">⚠️ Clear All Students</button>
+        </div>
+        <div style="margin-top:20px;padding:14px;background:rgba(0,212,106,0.06);border:1px solid rgba(0,212,106,0.2);border-radius:10px;font-size:12px;color:var(--text-muted);">
+          <strong style="color:var(--accent-green);">Default Login:</strong><br>
+          Username: <code style="color:var(--white);">admin</code><br>
+          Password: <code style="color:var(--white);">nexxia2024</code><br>
+          Change the password above for security.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'nexxia_settings';
+const DEFAULT_USER = 'admin';
+const DEFAULT_PASS = 'nexxia2024';
+let settings = {};
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────────
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const adminPass = settings.adminPassword || DEFAULT_PASS;
+  if (u === DEFAULT_USER && p === adminPass) {
+    document.getElementById('loginScreen').style.display = 'none';
+    loadAll();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+function doLogout() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginPass').value = '';
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  try { settings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e){ settings = {}; }
+  // Pre-fill logo on login screen
+  if (settings.logoData) {
+    document.getElementById('loginLogoIcon').innerHTML = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+  }
+  document.getElementById('mcDate').value = new Date().toISOString().split('T')[0];
+});
+
+function loadAll() {
+  try { settings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e){ settings = {}; }
+  applyLogoEverywhere();
+  loadDashboard();
+  loadEnrollments();
+  loadStudents();
+  loadCertificates();
+  loadMessages();
+  loadCustomCourses();
+  loadMedia();
+  loadFaqAdmin();
+  loadTestiAdmin();
+  prefillForms();
+}
+
+function applyLogoEverywhere() {
+  if (settings.logoData) {
+    const img = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`;
+    document.querySelectorAll('#sideLogoIcon').forEach(el => el.innerHTML = img);
+    document.getElementById('logoPreview').innerHTML = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+    document.getElementById('loginLogoIcon').innerHTML = `<img src="${settings.logoData}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+    document.getElementById('cpLogoIcon').innerHTML = img;
+  }
+  if (settings.cofounderName) document.getElementById('cpSigner').textContent = settings.cofounderName;
+}
+
+function prefillForms() {
+  const s = settings;
+  if (s.announcement) document.getElementById('sAnn').value = s.announcement;
+  if (s.heroSubtitle) document.getElementById('sHeroSub').value = s.heroSubtitle;
+  if (s.statStudents) document.getElementById('sStatS').value = s.statStudents;
+  if (s.statSuccess) document.getElementById('sStatR').value = s.statSuccess;
+  if (s.statYears) document.getElementById('sStatY').value = s.statYears;
+  if (s.tagline) document.getElementById('sTagline').value = s.tagline;
+  if (s.founderName) document.getElementById('sFounderName').value = s.founderName;
+  if (s.founderBio) document.getElementById('sFounderBio').value = s.founderBio;
+  if (s.cofounderName) { document.getElementById('sCoName').value = s.cofounderName; document.getElementById('bCoSig').value = s.cofounderName; }
+  if (s.cofounderRole) document.getElementById('sCoRole').value = s.cofounderRole;
+  if (s.coBio) document.getElementById('sCoBio').value = s.coBio;
+  if (s.phone) document.getElementById('cPhone').value = s.phone;
+  if (s.email) document.getElementById('cEmail').value = s.email;
+  if (s.address) document.getElementById('cAddress').value = s.address;
+  if (s.hours) document.getElementById('cHours').value = s.hours;
+  if (s.facebook) document.getElementById('cFacebook').value = s.facebook;
+  if (s.whatsapp) document.getElementById('cWhatsapp').value = s.whatsapp;
+  if (s.momoNumber) { document.getElementById('pMTN').value = s.momoNumber; document.getElementById('momoPreview').textContent = s.momoNumber; }
+  if (s.orangeNumber) document.getElementById('pOrange').value = s.orangeNumber;
+  if (s.momoName) document.getElementById('pName').value = s.momoName;
+  if (s.payInstructions) document.getElementById('pInstructions').value = s.payInstructions;
+  if (s.founderPhoto) document.getElementById('founderPhotoPreview').innerHTML = `<img src="${s.founderPhoto}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`;
+  if (s.cofounderPhoto) document.getElementById('coPhotoPreview').innerHTML = `<img src="${s.cofounderPhoto}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`;
+}
+
+function saveSettings() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+function loadDashboard() {
+  const enr = JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]');
+  const stu = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const msgs = JSON.parse(localStorage.getItem('nexxia_messages') || '[]');
+  const pending = enr.filter(e => !e.verified).length;
+
+  document.getElementById('statEnroll').textContent = enr.length;
+  document.getElementById('statPending').textContent = pending + ' pending verification';
+  document.getElementById('statStudentCount').textContent = stu.length;
+  document.getElementById('statCertCount').textContent = certs.length;
+  const unread = msgs.filter(m => !m.read).length;
+  document.getElementById('statMsgCount').textContent = unread;
+  document.getElementById('pendingBadge').textContent = pending;
+  document.getElementById('msgBadge').textContent = unread;
+
+  const recent = enr.slice(-5).reverse();
+  const el = document.getElementById('recentEnrollList');
+  el.innerHTML = recent.length ? recent.map(e =>
+    `<div class="activity-item"><div class="activity-dot" style="background:${e.verified?'var(--accent-green)':'var(--accent-gold)'}"></div><div class="activity-text"><strong>${e.first} ${e.last}</strong> — ${e.course.split('—')[0]} <span class="badge ${e.verified?'badge-success':'badge-pending'}">${e.verified?'Verified':'Pending'}</span></div><div class="activity-time">${e.date}</div></div>`
+  ).join('') : '<p style="color:var(--text-muted);font-size:13px;">No enrollments yet.</p>';
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+const pageTitles = {dashboard:'Dashboard',enrollments:'Enrollments',students:'Students',certificates:'Certificates',site:'Site Content',courses:'Courses',media:'Media',faq:'FAQ & Testimonials',payments:'Payment Settings',messages:'Messages',branding:'Logo & Branding',settings:'Settings'};
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageTitles[id] || id;
+  loadAll();
+}
+
+// ── ENROLLMENTS ───────────────────────────────────────────────────────────────
+function loadEnrollments() {
+  const enr = JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]');
+  const el = document.getElementById('enrollmentTable');
+  if (!enr.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;padding:12px 0;">No enrollment submissions yet.</p>'; return; }
+  el.innerHTML = `<table class="data-table"><thead><tr><th>Student</th><th>Course</th><th>Phone</th><th>Method</th><th>Tx ID</th><th>Date</th><th>City</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
+    enr.map((e,i) => `<tr>
+      <td><strong>${e.first} ${e.last}</strong>${e.email?`<br><small style="color:var(--text-muted)">${e.email}</small>`:''}</td>
+      <td style="font-size:12px;max-width:150px;">${e.course}</td>
+      <td>${e.phone}</td>
+      <td><span class="badge badge-info">${e.payMethod||'MTN'}</span></td>
+      <td><code style="font-size:11px;color:var(--accent-cyan);">${e.txid}</code></td>
+      <td style="color:var(--text-muted);font-size:12px;">${e.date}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${e.city||'—'}</td>
+      <td><span class="badge ${e.verified?'badge-success':'badge-pending'}">${e.verified?'✓ Verified':'Pending'}</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${e.verified ? '<span style="font-size:11px;color:var(--accent-green);">✓ Done</span>' : `<button class="btn btn-success btn-sm" onclick="verifyEnroll(${i})">✓ Verify</button>`}
+        <button class="btn btn-danger btn-sm" onclick="deleteEnroll(${i})">🗑</button>
+      </td>
+    </tr>`).join('') + '</tbody></table>';
+}
+
+function verifyEnroll(i) {
+  const enr = JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]');
+  enr[i].verified = true;
+  const e = enr[i];
+  let students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  if (!students.find(s => s.phone === e.phone)) {
+    students.push({ name: e.first + ' ' + e.last, phone: e.phone, email: e.email||'', course: e.course, enrollDate: e.date, password: e.password, id: e.id });
+    localStorage.setItem('nexxia_students', JSON.stringify(students));
+  }
+  localStorage.setItem('nexxia_enrollments', JSON.stringify(enr));
+  showToast('✅ Verified! Student ' + e.first + ' now has portal access with password: ' + (e.password || 'check record'));
+  loadAll();
+}
+
+function autoVerifyAll() {
+  const enr = JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]');
+  let count = 0;
+  let students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  enr.forEach(e => {
+    if (!e.verified && e.txid && e.txid.length >= 8) {
+      e.verified = true; count++;
+      if (!students.find(s => s.phone === e.phone)) {
+        students.push({ name: e.first + ' ' + e.last, phone: e.phone, email: e.email||'', course: e.course, enrollDate: e.date, password: e.password, id: e.id });
+      }
+    }
+  });
+  localStorage.setItem('nexxia_enrollments', JSON.stringify(enr));
+  localStorage.setItem('nexxia_students', JSON.stringify(students));
+  showToast(`⚡ Auto-verified ${count} enrollment(s) with valid transaction IDs.`);
+  loadAll();
+}
+
+function deleteEnroll(i) {
+  if (!confirm('Delete this enrollment record?')) return;
+  const enr = JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]');
+  enr.splice(i, 1);
+  localStorage.setItem('nexxia_enrollments', JSON.stringify(enr));
+  loadAll();
+  showToast('🗑 Enrollment deleted.');
+}
+
+function clearEnrollments() {
+  if (!confirm('Clear ALL enrollment records? This cannot be undone.')) return;
+  localStorage.removeItem('nexxia_enrollments');
+  loadAll();
+  showToast('🗑 All enrollments cleared.');
+}
+
+// ── STUDENTS ──────────────────────────────────────────────────────────────────
+function loadStudents() {
+  const students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  const el = document.getElementById('studentsTable');
+  if (!students.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;padding:12px 0;">No verified students yet. Verify enrollments to grant access.</p>'; return; }
+  el.innerHTML = `<table class="data-table"><thead><tr><th>Name</th><th>Phone (Login)</th><th>Password</th><th>Course</th><th>Enrolled</th><th>Action</th></tr></thead><tbody>` +
+    students.map((s,i) => `<tr>
+      <td><strong>${s.name}</strong>${s.email?`<br><small style="color:var(--text-muted)">${s.email}</small>`:''}</td>
+      <td><code style="color:var(--accent-cyan);">${s.phone}</code></td>
+      <td><code style="color:var(--accent-gold);font-size:11px;">${s.password||'NX@xxx0000'}</code></td>
+      <td style="font-size:12px;">${s.course.split('—')[0]}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${s.enrollDate}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeStudent(${i})">Remove</button></td>
+    </tr>`).join('') + '</tbody></table>';
+}
+
+function removeStudent(i) {
+  if (!confirm('Remove this student\'s access?')) return;
+  const students = JSON.parse(localStorage.getItem('nexxia_students') || '[]');
+  students.splice(i, 1);
+  localStorage.setItem('nexxia_students', JSON.stringify(students));
+  loadAll();
+  showToast('Student removed.');
+}
+
+function clearAllStudents() {
+  if (!confirm('Remove ALL student accounts? This logs everyone out.')) return;
+  localStorage.removeItem('nexxia_students');
+  loadAll();
+  showToast('🗑 All students cleared.');
+}
+
+// ── CERTIFICATES ──────────────────────────────────────────────────────────────
+function loadCertificates() {
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const el = document.getElementById('certsTable');
+  if (!certs.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;padding:12px 0;">No certificates issued yet.</p>'; return; }
+  el.innerHTML = `<table class="data-table"><thead><tr><th>Student</th><th>Course</th><th>Score</th><th>Grade</th><th>Date</th><th>ID</th><th>Action</th></tr></thead><tbody>` +
+    certs.map((c,i) => {
+      const grade = c.score >= 90 ? 'Distinction' : c.score >= 80 ? 'Merit' : 'Pass';
+      const link = `certificate.html?course=${encodeURIComponent(c.course)}&student=${encodeURIComponent(c.student)}&score=${c.score}&date=${encodeURIComponent(c.date)}`;
+      return `<tr><td><strong>${c.student}</strong></td><td>${c.course}</td><td><strong style="color:var(--accent-green);">${c.score}%</strong></td><td><span class="badge badge-success">${grade}</span></td><td style="color:var(--text-muted);font-size:12px;">${c.date}</td><td><code style="font-size:10px;color:var(--accent-cyan);">${c.id}</code></td><td style="display:flex;gap:6px;"><a class="btn btn-gold btn-sm" href="${link}" target="_blank">View</a><button class="btn btn-danger btn-sm" onclick="deleteCert(${i})">🗑</button></td></tr>`;
+    }).join('') + '</tbody></table>';
+}
+
+function issueCertManual() {
+  const student = document.getElementById('mcStudent').value.trim();
+  const course = document.getElementById('mcCourse').value;
+  const score = parseInt(document.getElementById('mcScore').value) || 85;
+  const date = document.getElementById('mcDate').value || new Date().toLocaleDateString();
+  if (!student) { showToast('⚠️ Enter student name'); return; }
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  const id = 'NXTC-' + Date.now();
+  certs.push({ student, course, score, date, id });
+  localStorage.setItem('nexxia_certificates', JSON.stringify(certs));
+  document.getElementById('mcStudent').value = '';
+  document.getElementById('mcScore').value = '';
+  document.getElementById('cpSampleName').textContent = student;
+  document.getElementById('cpCourseName').textContent = course;
+  showToast('🏆 Certificate issued for ' + student);
+  loadAll();
+}
+
+function deleteCert(i) {
+  if (!confirm('Delete this certificate?')) return;
+  const certs = JSON.parse(localStorage.getItem('nexxia_certificates') || '[]');
+  certs.splice(i, 1);
+  localStorage.setItem('nexxia_certificates', JSON.stringify(certs));
+  loadAll();
+  showToast('🗑 Certificate deleted.');
+}
+
+// ── SITE CONTENT ──────────────────────────────────────────────────────────────
+function saveSiteField(key, inputId, label) {
+  settings[key] = document.getElementById(inputId).value;
+  saveSettings();
+  showToast(`✅ ${label} updated live on website!`);
+}
+
+function saveSiteContent() {
+  settings.heroSubtitle = document.getElementById('sHeroSub').value;
+  settings.statStudents = document.getElementById('sStatS').value;
+  settings.statSuccess = document.getElementById('sStatR').value;
+  settings.statYears = document.getElementById('sStatY').value;
+  settings.tagline = document.getElementById('sTagline').value;
+  settings.announcement = document.getElementById('sAnn').value;
+  saveSettings();
+  showToast('✅ Site content saved! Homepage updated live.');
+}
+
+function saveTeam() {
+  settings.founderName = document.getElementById('sFounderName').value;
+  settings.founderBio = document.getElementById('sFounderBio').value;
+  settings.cofounderName = document.getElementById('sCoName').value;
+  settings.cofounderRole = document.getElementById('sCoRole').value;
+  settings.coBio = document.getElementById('sCoBio').value;
+  saveSettings();
+  applyLogoEverywhere();
+  showToast('✅ Team info updated live!');
+}
+
+function saveContact() {
+  settings.phone = document.getElementById('cPhone').value;
+  settings.email = document.getElementById('cEmail').value;
+  settings.address = document.getElementById('cAddress').value;
+  settings.hours = document.getElementById('cHours').value;
+  settings.facebook = document.getElementById('cFacebook').value;
+  settings.whatsapp = document.getElementById('cWhatsapp').value;
+  saveSettings();
+  showToast('✅ Contact info updated live on website!');
+}
+
+function savePayments() {
+  settings.momoNumber = document.getElementById('pMTN').value;
+  settings.orangeNumber = document.getElementById('pOrange').value;
+  settings.momoName = document.getElementById('pName').value;
+  settings.payInstructions = document.getElementById('pInstructions').value;
+  saveSettings();
+  showToast('✅ Payment numbers updated live!');
+}
+
+// ── COURSES ───────────────────────────────────────────────────────────────────
+function addCourse() {
+  const title = document.getElementById('ctTitle').value.trim();
+  const icon = document.getElementById('ctIcon').value.trim() || '📚';
+  const desc = document.getElementById('ctDesc').value.trim();
+  const duration = document.getElementById('ctDuration').value.trim() || '8 Weeks';
+  const price = document.getElementById('ctPrice').value || '0';
+  const badge = document.getElementById('ctBadge').value.trim() || 'New';
+  if (!title) { showToast('⚠️ Course title required'); return; }
+  const courses = JSON.parse(localStorage.getItem('nexxia_courses') || '[]');
+  courses.push({ title, icon, desc, duration, price, badge });
+  localStorage.setItem('nexxia_courses', JSON.stringify(courses));
+  ['ctTitle','ctIcon','ctDesc','ctDuration','ctPrice','ctBadge'].forEach(id => document.getElementById(id).value = '');
+  showToast('✅ Course "' + title + '" added to website!');
+  loadCustomCourses();
+}
+
+function loadCustomCourses() {
+  const courses = JSON.parse(localStorage.getItem('nexxia_courses') || '[]');
+  const el = document.getElementById('customCoursesList');
+  if (!courses.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No custom courses yet.</p>'; return; }
+  el.innerHTML = courses.map((c,i) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:10px;margin-bottom:8px;">
+    <span style="font-size:24px;">${c.icon}</span>
+    <div style="flex:1;"><strong>${c.title}</strong> <span class="badge badge-info">${c.badge}</span><br><small style="color:var(--text-muted);">${c.duration} · ${Number(c.price).toLocaleString()} XAF</small></div>
+    <button class="btn btn-danger btn-sm" onclick="deleteCourse(${i})">🗑</button>
+  </div>`).join('');
+}
+
+function deleteCourse(i) {
+  const courses = JSON.parse(localStorage.getItem('nexxia_courses') || '[]');
+  courses.splice(i, 1);
+  localStorage.setItem('nexxia_courses', JSON.stringify(courses));
+  loadCustomCourses();
+  showToast('Course removed from website.');
+}
+
+// ── MEDIA ─────────────────────────────────────────────────────────────────────
+function handleMediaUpload(input, type) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{"photos":[],"videos":[],"docs":[]}');
+  if (!media.photos) media.photos = [];
+  let done = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      media.photos.push(e.target.result);
+      done++;
+      if (done === files.length) {
+        localStorage.setItem('nexxia_media', JSON.stringify(media));
+        showToast('✅ ' + files.length + ' photo(s) uploaded to gallery!');
+        loadMedia();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleDocUpload(input) {
+  const files = Array.from(input.files);
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{"photos":[],"videos":[],"docs":[]}');
+  if (!media.docs) media.docs = [];
+  files.forEach(f => media.docs.push({ name: f.name, size: (f.size/1024).toFixed(0) + 'KB' }));
+  localStorage.setItem('nexxia_media', JSON.stringify(media));
+  showToast('✅ Documents uploaded!');
+  loadMedia();
+}
+
+function addVideo() {
+  const title = document.getElementById('vTitle').value.trim();
+  const dur = document.getElementById('vDur').value.trim();
+  if (!title) { showToast('⚠️ Video title required'); return; }
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{"photos":[],"videos":[],"docs":[]}');
+  if (!media.videos) media.videos = [];
+  media.videos.push({ title, dur });
+  localStorage.setItem('nexxia_media', JSON.stringify(media));
+  document.getElementById('vTitle').value = '';
+  document.getElementById('vDur').value = '';
+  showToast('✅ Video added!');
+  loadMedia();
+}
+
+function loadMedia() {
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{"photos":[],"videos":[],"docs":[]}');
+  // Photos
+  const gallery = document.getElementById('adminPhotoGallery');
+  gallery.innerHTML = (media.photos || []).map((p, i) => `<div class="admin-gallery-item"><img src="${p}"><button class="admin-gallery-remove" onclick="removePhoto(${i})">✕</button></div>`).join('');
+  // Videos
+  const vl = document.getElementById('videoList');
+  vl.innerHTML = (media.videos || []).map((v, i) => `<div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:8px;margin-bottom:8px;"><span>🎬</span><div style="flex:1;font-size:13px;"><strong>${v.title}</strong> · ${v.dur}</div><button class="btn btn-danger btn-sm" onclick="removeVideo(${i})">🗑</button></div>`).join('') || '<p style="color:var(--text-muted);font-size:13px;">No videos added yet.</p>';
+  // Docs
+  const dl = document.getElementById('docList');
+  dl.innerHTML = (media.docs || []).map((d, i) => `<div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:8px;margin-bottom:8px;"><span>📄</span><div style="flex:1;font-size:13px;"><strong>${d.name}</strong> <span style="color:var(--text-muted);">${d.size}</span></div><button class="btn btn-danger btn-sm" onclick="removeDoc(${i})">🗑</button></div>`).join('') || '<p style="color:var(--text-muted);font-size:13px;">No documents uploaded yet.</p>';
+}
+
+function removePhoto(i) {
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{}');
+  media.photos.splice(i, 1);
+  localStorage.setItem('nexxia_media', JSON.stringify(media));
+  loadMedia();
+  showToast('Photo removed.');
+}
+function removeVideo(i) {
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{}');
+  media.videos.splice(i, 1);
+  localStorage.setItem('nexxia_media', JSON.stringify(media));
+  loadMedia();
+  showToast('Video removed.');
+}
+function removeDoc(i) {
+  const media = JSON.parse(localStorage.getItem('nexxia_media') || '{}');
+  media.docs.splice(i, 1);
+  localStorage.setItem('nexxia_media', JSON.stringify(media));
+  loadMedia();
+  showToast('Document removed.');
+}
+
+// ── FAQ & TESTIMONIALS ────────────────────────────────────────────────────────
+function addFaq() {
+  const q = document.getElementById('faqQ').value.trim();
+  const a = document.getElementById('faqA').value.trim();
+  if (!q || !a) { showToast('⚠️ Both question and answer required'); return; }
+  const faqs = JSON.parse(localStorage.getItem('nexxia_faqs') || '[]');
+  faqs.push({ q, a });
+  localStorage.setItem('nexxia_faqs', JSON.stringify(faqs));
+  document.getElementById('faqQ').value = '';
+  document.getElementById('faqA').value = '';
+  showToast('✅ FAQ added to website!');
+  loadFaqAdmin();
+}
+
+function loadFaqAdmin() {
+  const faqs = JSON.parse(localStorage.getItem('nexxia_faqs') || '[]');
+  const el = document.getElementById('faqAdminList');
+  el.innerHTML = faqs.length ? faqs.map((f,i) => `<div style="padding:10px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:8px;margin-bottom:8px;"><div style="font-weight:600;font-size:13px;margin-bottom:4px;">${f.q}</div><div style="font-size:12px;color:var(--text-muted);">${f.a.slice(0,80)}...</div><button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="removeFaq(${i})">Remove</button></div>`).join('') : '<p style="color:var(--text-muted);font-size:12px;">No custom FAQs added yet.</p>';
+}
+
+function removeFaq(i) {
+  const faqs = JSON.parse(localStorage.getItem('nexxia_faqs') || '[]');
+  faqs.splice(i, 1);
+  localStorage.setItem('nexxia_faqs', JSON.stringify(faqs));
+  loadFaqAdmin();
+  showToast('FAQ removed.');
+}
+
+function addTestimonial() {
+  const name = document.getElementById('tName').value.trim();
+  const course = document.getElementById('tCourse').value.trim();
+  const text = document.getElementById('tText').value.trim();
+  if (!name || !text) { showToast('⚠️ Name and testimonial text required'); return; }
+  const testis = JSON.parse(localStorage.getItem('nexxia_testimonials') || '[]');
+  testis.push({ name, course, text });
+  localStorage.setItem('nexxia_testimonials', JSON.stringify(testis));
+  document.getElementById('tName').value = '';
+  document.getElementById('tCourse').value = '';
+  document.getElementById('tText').value = '';
+  showToast('✅ Testimonial added to website!');
+  loadTestiAdmin();
+}
+
+function loadTestiAdmin() {
+  const testis = JSON.parse(localStorage.getItem('nexxia_testimonials') || '[]');
+  const el = document.getElementById('testiAdminList');
+  el.innerHTML = testis.length ? testis.map((t,i) => `<div style="padding:10px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:8px;margin-bottom:8px;"><div style="font-weight:600;font-size:13px;">${t.name}</div><div style="font-size:11px;color:var(--accent-cyan);margin-bottom:4px;">${t.course}</div><div style="font-size:12px;color:var(--text-muted);">"${t.text.slice(0,80)}..."</div><button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="removeTesti(${i})">Remove</button></div>`).join('') : '<p style="color:var(--text-muted);font-size:12px;">No custom testimonials yet.</p>';
+}
+
+function removeTesti(i) {
+  const testis = JSON.parse(localStorage.getItem('nexxia_testimonials') || '[]');
+  testis.splice(i, 1);
+  localStorage.setItem('nexxia_testimonials', JSON.stringify(testis));
+  loadTestiAdmin();
+  showToast('Testimonial removed.');
+}
+
+// ── BRANDING / LOGO ───────────────────────────────────────────────────────────
+function uploadLogo(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    settings.logoData = e.target.result;
+    saveSettings();
+    applyLogoEverywhere();
+    showToast('✅ Logo updated everywhere — nav, footer, certificates, sidebar!');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeLogo() {
+  delete settings.logoData;
+  saveSettings();
+  document.getElementById('logoPreview').textContent = 'NX';
+  document.getElementById('sideLogoIcon').textContent = 'NX';
+  document.getElementById('cpLogoIcon').textContent = 'NX';
+  showToast('Logo removed. Text fallback active.');
+}
+
+function uploadPhoto(input, settingKey, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    settings[settingKey] = e.target.result;
+    saveSettings();
+    document.getElementById(previewId).innerHTML = `<img src="${e.target.result}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`;
+    showToast('✅ Photo uploaded!');
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveSignature() {
+  settings.cofounderName = document.getElementById('bCoSig').value;
+  saveSettings();
+  document.getElementById('cpSigner').textContent = settings.cofounderName || '—';
+  showToast('✅ Signature name saved — all certificates updated!');
+}
+
+// ── MESSAGES ──────────────────────────────────────────────────────────────────
+function loadMessages() {
+  const msgs = JSON.parse(localStorage.getItem('nexxia_messages') || '[]');
+  const el = document.getElementById('messagesList');
+  if (!msgs.length) { el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No messages yet.</p>'; return; }
+  // Mark all as read
+  msgs.forEach(m => m.read = true);
+  localStorage.setItem('nexxia_messages', JSON.stringify(msgs));
+  document.getElementById('msgBadge').textContent = '0';
+  document.getElementById('statMsgCount').textContent = '0';
+  el.innerHTML = msgs.slice().reverse().map(m => `<div class="msg-item">
+    <div class="msg-header"><div class="msg-name">${m.name}</div><div class="msg-date">${m.date}</div></div>
+    <div class="msg-email">${m.email || 'No email provided'}</div>
+    <div class="msg-body">${m.msg}</div>
+  </div>`).join('');
+}
+
+function clearMessages() {
+  if (!confirm('Clear all messages?')) return;
+  localStorage.removeItem('nexxia_messages');
+  loadMessages();
+  showToast('🗑 Messages cleared.');
+}
+
+// ── SETTINGS ─────────────────────────────────────────────────────────────────
+function changePassword() {
+  const curr = document.getElementById('sCurrPass').value;
+  const newp = document.getElementById('sNewPass').value;
+  const conf = document.getElementById('sConfPass').value;
+  const adminPass = settings.adminPassword || DEFAULT_PASS;
+  if (curr !== adminPass) { showToast('❌ Current password incorrect'); return; }
+  if (newp.length < 8) { showToast('⚠️ Min 8 characters'); return; }
+  if (newp !== conf) { showToast('⚠️ Passwords do not match'); return; }
+  settings.adminPassword = newp;
+  saveSettings();
+  showToast('✅ Password updated!');
+  ['sCurrPass','sNewPass','sConfPass'].forEach(id => document.getElementById(id).value = '');
+}
+
+function resetSettings() {
+  if (!confirm('Reset all site settings? (Students/enrollments not affected)')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  settings = {};
+  showToast('🗑 Settings reset to defaults.');
+}
+
+function exportData() {
+  const data = {
+    settings: JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'),
+    enrollments: JSON.parse(localStorage.getItem('nexxia_enrollments') || '[]'),
+    students: JSON.parse(localStorage.getItem('nexxia_students') || '[]'),
+    certificates: JSON.parse(localStorage.getItem('nexxia_certificates') || '[]'),
+    messages: JSON.parse(localStorage.getItem('nexxia_messages') || '[]'),
+    courses: JSON.parse(localStorage.getItem('nexxia_courses') || '[]'),
+    exported: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nexxia_backup_' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+  showToast('✅ Data exported!');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
